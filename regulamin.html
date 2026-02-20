@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulamin i dokumenty prawne – [NAZWA FIRMY]</title>
+    <meta name="description" content="Regulamin świadczenia usług, polityka prywatności i RODO firmy [NAZWA FIRMY].">
+    <meta name="robots" content="noindex, follow">
+
+    <!-- Fonts async -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"></noscript>
+
+    <style>
+        /* ===== RESET & TOKENS ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --accent:       #1D4ED8;      /* niebieski – profesjonalny, budowlanka */
+            --accent-light: #EFF6FF;      /* tło tagów, chipów */
+            --accent-mid:   #BFDBFE;      /* border, linia */
+            --danger:       #DC2626;
+            --success:      #16A34A;
+            --bg:           #F8FAFC;
+            --surface:      #FFFFFF;
+            --surface-2:    #F1F5F9;
+            --border:       #E2E8F0;
+            --text:         #0F172A;
+            --text-2:       #475569;
+            --text-3:       #94A3B8;
+            --nav-h:        64px;
+            --sidebar-w:    280px;
+            --radius:       10px;
+            --radius-lg:    16px;
+            --shadow-sm:    0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+            --shadow-md:    0 4px 16px rgba(0,0,0,.08);
+            --transition:   all .25s ease;
+        }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== SKIP LINK ===== */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 4px;
+            background: var(--accent);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            z-index: 9999;
+            font-weight: 600;
+            font-size: .9rem;
+        }
+        .skip-link:focus { left: 16px; }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            height: var(--nav-h);
+        }
+
+        .topbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .brand-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -.02em;
+        }
+
+        .brand-name span {
+            color: var(--accent);
+        }
+
+        .topbar-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: .875rem;
+            font-weight: 500;
+            color: var(--text-2);
+            text-decoration: none;
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .topbar-back:hover {
+            background: var(--surface-2);
+            color: var(--accent);
+            border-color: var(--accent-mid);
+        }
+
+        .topbar-back svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Tab switcher (doc selector) */
+        .doc-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--surface-2);
+            border-radius: 10px;
+            padding: 4px;
+        }
+
+        .doc-tab {
+            padding: 7px 16px;
+            border-radius: 7px;
+            font-size: .85rem;
+            font-weight: 500;
+            color: var(--text-2);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .doc-tab.active,
+        .doc-tab:hover {
+            background: var(--surface);
+            color: var(--accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .doc-tab.active { font-weight: 600; }
+
+        /* ===== HERO STRIP ===== */
+        .page-hero {
+            background: linear-gradient(135deg, var(--accent) 0%, #1E40AF 100%);
+            padding: 48px 24px 40px;
+            color: white;
+        }
+
+        .page-hero-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .page-hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: .78rem;
+            font-weight: 500;
+            letter-spacing: .02em;
+        }
+
+        .badge svg {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: -.03em;
+            margin-bottom: 10px;
+        }
+
+        .page-hero p {
+            font-size: .95rem;
+            opacity: .85;
+            max-width: 560px;
+        }
+
+        /* ===== LAYOUT ===== */
+        .layout {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+            display: grid;
+            grid-template-columns: var(--sidebar-w) 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: sticky;
+            top: calc(var(--nav-h) + 20px);
+        }
+
+        .sidebar-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sidebar-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: .78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--text-3);
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 8px 0;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            font-size: .875rem;
+            color: var(--text-2);
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: var(--accent-light);
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+
+        .sidebar-nav a .nav-num {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            background: var(--surface-2);
+            border-radius: 6px;
+            font-size: .72rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-3);
+            transition: var(--transition);
+        }
+
+        .sidebar-nav a:hover .nav-num,
+        .sidebar-nav a.active .nav-num {
+            background: var(--accent-mid);
+            color: var(--accent);
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 8px 20px;
+        }
+
+        .sidebar-contact {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: var(--surface-2);
+        }
+
+        .sidebar-contact p {
+            font-size: .78rem;
+            color: var(--text-3);
+            margin-bottom: 8px;
+        }
+
+        .sidebar-contact a {
+            display: block;
+            font-size: .85rem;
+            font-weight: 500;
+            color: var(--accent);
+            text-decoration: none;
+            padding: 4px 0;
+        }
+
+        .sidebar-contact a:hover { text-decoration: underline; }
+
+        /* ===== CONTENT ===== */
+        .content { min-width: 0; }
+
+        /* Document sections */
+        .doc-section {
+            display: none;
+        }
+        .doc-section.active { display: block; }
+
+        /* Section blocks */
+        .section-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            scroll-margin-top: calc(var(--nav-h) + 20px);
+        }
+
+        .section-header {
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--surface);
+        }
+
+        .section-num {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 8px;
+            font-size: .85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -.02em;
+        }
+
+        .section-body {
+            padding: 24px 28px;
+        }
+
+        .section-body p {
+            font-size: .9rem;
+            color: var(--text-2);
+            margin-bottom: 14px;
+            line-height: 1.75;
+        }
+
+        .section-body p:last-child { margin-bottom: 0; }
+
+        .section-body h3 {
+            font-size: .95rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 20px 0 10px;
+        }
+
+        .section-body h3:first-child { margin-top: 0; }
+
+        .section-body ul,
+        .section-body ol {
+            padding-left: 20px;
+            margin-bottom: 14px;
+        }
+
+        .section-body li {
+            font-size: .9rem;
+            color: var(--text-2);
+            margin-bottom: 7px;
+            line-height: 1.65;
+        }
+
+        .section-body strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .section-body a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .section-body a:hover { text-decoration: underline; }
+
+        /* Callout boxes */
+        .callout {
+            display: flex;
+            gap: 14px;
+            padding: 16px 18px;
+            border-radius: var(--radius);
+            margin: 16px 0;
+            font-size: .875rem;
+        }
+
+        .callout-icon {
+            flex-shrink: 0;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .callout p { margin: 0; font-size: .875rem; }
+
+        .callout.info  { background: var(--accent-light);  border: 1px solid var(--accent-mid); }
+        .callout.info p { color: #1E40AF; }
+        .callout.warn  { background: #FFFBEB; border: 1px solid #FCD34D; }
+        .callout.warn p { color: #92400E; }
+        .callout.ok    { background: #F0FDF4; border: 1px solid #86EFAC; }
+        .callout.ok p  { color: #14532D; }
+
+        /* Definition table */
+        .def-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .875rem;
+            margin: 16px 0;
+        }
+
+        .def-table th {
+            background: var(--surface-2);
+            text-align: left;
+            padding: 10px 14px;
+            font-size: .78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--text-3);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .def-table td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+            line-height: 1.65;
+        }
+
+        .def-table tr:last-child td { border-bottom: none; }
+
+        .def-table td:first-child {
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            width: 160px;
+        }
+
+        .def-table td:last-child { color: var(--text-2); }
+
+        /* Rights grid */
+        .rights-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .right-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+        }
+
+        .right-card .right-title {
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .right-card p {
+            font-size: .8rem !important;
+            color: var(--text-3) !important;
+            margin: 0 !important;
+            line-height: 1.55 !important;
+        }
+
+        /* Doc metadata bar */
+        .doc-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .meta-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: .78rem;
+            font-weight: 500;
+            color: var(--text-2);
+        }
+
+        .meta-chip .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* ===== FOOTER ===== */
+        .page-footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 28px 24px;
+            text-align: center;
+        }
+
+        .page-footer p {
+            font-size: .85rem;
+            color: var(--text-3);
+            margin-bottom: 4px;
+        }
+
+        .page-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .page-footer a:hover { text-decoration: underline; }
+
+        /* ===== MOBILE MENU TOGGLE ===== */
+        .mobile-nav-toggle {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: .875rem;
+            font-weight: 500;
+            color: var(--text-2);
+            cursor: pointer;
+        }
+
+        .mobile-nav-toggle svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+        }
+
+        .mobile-sidebar {
+            display: none;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                display: none;
+            }
+
+            .sidebar.open {
+                display: block;
+            }
+
+            .mobile-nav-toggle {
+                display: inline-flex;
+                margin-bottom: 20px;
+            }
+
+            .doc-tabs {
+                display: none;
+            }
+
+            .topbar-inner {
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-hero { padding: 32px 20px 28px; }
+            .section-header { padding: 16px 20px; }
+            .section-body { padding: 20px; }
+            .rights-grid { grid-template-columns: 1fr; }
+            .def-table td:first-child { width: 120px; white-space: normal; }
+            .topbar-back span { display: none; }
+            .brand-name { font-size: 1rem; }
+        }
+
+        /* Print */
+        @media print {
+            .topbar, .sidebar, .mobile-nav-toggle { display: none !important; }
+            .layout { display: block; padding: 0; }
+            .section-block { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+            .doc-section { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Przejdź do treści</a>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar" role="banner">
+    <div class="topbar-inner">
+        <!-- Logo -->
+        <a href="index.htm" class="topbar-brand" aria-label="[NAZWA FIRMY] – strona główna">
+            <div class="brand-icon" aria-hidden="true">
+                <!-- Ikona budowlana (helm) -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 20h20v2H2v-2zm2-4h16l-1-8H5l-1 8zm6-8V4h4v4h-4zM7 4v8H5V4h2zm12 0v8h-2V4h2z"/></svg>
+            </div>
+            <span class="brand-name">[NAZWA<span>FIRMY</span>]</span>
+        </a>
+
+        <!-- Tabs – desktop -->
+        <nav class="doc-tabs" role="tablist" aria-label="Wybór dokumentu">
+            <button class="doc-tab active" role="tab" aria-selected="true"  data-doc="regulamin"          onclick="switchDoc('regulamin')">Regulamin</button>
+            <button class="doc-tab"        role="tab" aria-selected="false" data-doc="polityka"           onclick="switchDoc('polityka')">Polityka Prywatności</button>
+            <button class="doc-tab"        role="tab" aria-selected="false" data-doc="rodo"               onclick="switchDoc('rodo')">RODO / Klauzula</button>
+        </nav>
+
+        <!-- Back -->
+        <a href="index.htm" class="topbar-back" aria-label="Powrót na stronę główną">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Strona główna</span>
+        </a>
+    </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<div class="page-hero" role="region" aria-label="Nagłówek dokumentu">
+    <div class="page-hero-inner">
+        <div class="page-hero-badges">
+            <span class="badge">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                RODO zgodne
+            </span>
+            <span class="badge">
+                <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Obowiązuje od 25.05.2018
+            </span>
+            <span class="badge">
+                <svg viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Aktualizacja: luty 2026
+            </span>
+        </div>
+        <h1 id="doc-title">Regulamin świadczenia usług</h1>
+        <p id="doc-subtitle">[NAZWA FIRMY] · Usługi budowlane i wykończeniowe · Obowiązuje od momentu złożenia zlecenia.</p>
+    </div>
+</div>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<main id="main-content">
+<div class="layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" role="complementary" aria-label="Spis treści">
+        <!-- Mobile toggle (pokazywane przez JS) -->
+        <button class="mobile-nav-toggle" onclick="toggleSidebar()" aria-expanded="false" aria-controls="sidebar-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            Spis treści
+        </button>
+
+        <div class="sidebar-card" id="sidebar-card">
+            <div class="sidebar-header">Spis treści</div>
+
+            <!-- Regulamin TOC -->
+            <ul class="sidebar-nav" id="toc-regulamin" role="list">
+                <li><a href="#r-definicje"><span class="nav-num">1</span>Definicje</a></li>
+                <li><a href="#r-zakres"><span class="nav-num">2</span>Zakres usług</a></li>
+                <li><a href="#r-zamowienie"><span class="nav-num">3</span>Zlecenie i umowa</a></li>
+                <li><a href="#r-platnosci"><span class="nav-num">4</span>Płatności i ceny</a></li>
+                <li><a href="#r-realizacja"><span class="nav-num">5</span>Realizacja prac</a></li>
+                <li><a href="#r-gwarancja"><span class="nav-num">6</span>Gwarancja i rękojmia</a></li>
+                <li><a href="#r-reklamacje"><span class="nav-num">7</span>Reklamacje</a></li>
+                <li><a href="#r-odpowiedzialnosc"><span class="nav-num">8</span>Odpowiedzialność</a></li>
+                <li><a href="#r-odstapienie"><span class="nav-num">9</span>Odstąpienie od umowy</a></li>
+                <li><a href="#r-postanowienia"><span class="nav-num">10</span>Postanowienia końcowe</a></li>
+            </ul>
+
+            <!-- Polityka TOC -->
+            <ul class="sidebar-nav" id="toc-polityka" style="display:none;" role="list">
+                <li><a href="#p-administrator"><span class="nav-num">1</span>Administrator</a></li>
+                <li><a href="#p-dane"><span class="nav-num">2</span>Zbierane dane</a></li>
+                <li><a href="#p-podstawa"><span class="nav-num">3</span>Podstawa prawna</a></li>
+                <li><a href="#p-okres"><span class="nav-num">4</span>Okres przechowywania</a></li>
+                <li><a href="#p-odbiorcy"><span class="nav-num">5</span>Odbiorcy danych</a></li>
+                <li><a href="#p-prawa"><span class="nav-num">6</span>Twoje prawa</a></li>
+                <li><a href="#p-cookies"><span class="nav-num">7</span>Pliki cookies</a></li>
+                <li><a href="#p-bezpieczenstwo"><span class="nav-num">8</span>Bezpieczeństwo</a></li>
+            </ul>
+
+            <!-- RODO TOC -->
+            <ul class="sidebar-nav" id="toc-rodo" style="display:none;" role="list">
+                <li><a href="#d-administrator"><span class="nav-num">1</span>Administrator danych</a></li>
+                <li><a href="#d-cel"><span class="nav-num">2</span>Cel przetwarzania</a></li>
+                <li><a href="#d-prawa"><span class="nav-num">3</span>Prawa osoby</a></li>
+                <li><a href="#d-okres"><span class="nav-num">4</span>Okres retencji</a></li>
+                <li><a href="#d-zrodlo"><span class="nav-num">5</span>Źródło danych</a></li>
+            </ul>
+
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-contact">
+                <p>Pytania dotyczące dokumentów:</p>
+                <a href="mailto:[EMAIL]">[EMAIL]</a>
+                <a href="tel:+48[TELEFON]">[TELEFON]</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="content">
+
+        <!-- ══════════════════════════════════════
+             DOKUMENT 1: REGULAMIN
+        ══════════════════════════════════════ -->
+        <div class="doc-section active" id="doc-regulamin" role="tabpanel" aria-labelledby="tab-regulamin">
+
+            <div class="doc-meta">
+                <span class="meta-chip"><span class="dot"></span>Wersja 1.0</span>
+                <span class="meta-chip"><span class="dot"></span>Aktualizacja: luty 2026</span>
+                <span class="meta-chip"><span class="dot"></span>Prawo polskie</span>
+            </div>
+
+            <div class="callout info">
+                <div class="callout-icon">ℹ️</div>
+                <p>Niniejszy Regulamin określa zasady współpracy pomiędzy <strong>[NAZWA FIRMY]</strong> a Klientami zamawiającymi usługi budowlane i wykończeniowe. Złożenie zlecenia jest równoznaczne z akceptacją poniższych warunków.</p>
+            </div>
+
+            <!-- §1 Definicje -->
+            <div class="section-block" id="r-definicje">
+                <div class="section-header">
+                    <div class="section-num">§1</div>
+                    <div class="section-title">Definicje</div>
+                </div>
+                <div class="section-body">
+                    <table class="def-table" role="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Pojęcie</th>
+                                <th scope="col">Znaczenie</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Wykonawca</td>
+                                <td>[NAZWA FIRMY], [ADRES], NIP: [NIP], prowadząca działalność w zakresie usług budowlanych i wykończeniowych.</td>
+                            </tr>
+                            <tr>
+                                <td>Klient</td>
+                                <td>Osoba fizyczna, osoba prawna lub jednostka organizacyjna nieposiadająca osobowości prawnej, zlecająca Wykonawcy wykonanie usług.</td>
+                            </tr>
+                            <tr>
+                                <td>Zlecenie</td>
+                                <td>Zapytanie ofertowe lub zamówienie przesłane przez Klienta (telefonicznie, e-mailem, przez formularz lub osobiście).</td>
+                            </tr>
+                            <tr>
+                                <td>Umowa</td>
+                                <td>Pisemna lub elektroniczna umowa o wykonanie robót budowlanych/wykończeniowych zawarta pomiędzy Wykonawcą a Klientem.</td>
+                            </tr>
+                            <tr>
+                                <td>Wycena</td>
+                                <td>Oferta przesłana przez Wykonawcę, określająca zakres prac i szacunkowy koszt. Ważna 30 dni od daty wystawienia.</td>
+                            </tr>
+                            <tr>
+                                <td>Realizacja</td>
+                                <td>Wykonanie prac objętych Umową lub Zleceniem.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- §2 Zakres usług -->
+            <div class="section-block" id="r-zakres">
+                <div class="section-header">
+                    <div class="section-num">§2</div>
+                    <div class="section-title">Zakres świadczonych usług</div>
+                </div>
+                <div class="section-body">
+                    <p>Wykonawca świadczy usługi w zakresie robót budowlanych i wykończeniowych, w szczególności:</p>
+                    <ul>
+                        <li>Prace ogólnobudowlane: murowanie, tynkowanie, wylewki, stropy</li>
+                        <li>Wykończenia wnętrz: gładzie, malowanie, podłogi, glazura i terakota</li>
+                        <li>Prace wykończeniowe elewacji: ocieplanie, tynki zewnętrzne, okładziny</li>
+                        <li>Zabudowy z płyt gipsowo-kartonowych (G-K), sufity podwieszane</li>
+                        <li>Usługi kompleksowe „pod klucz" – od projektu do odbioru</li>
+                        <li>Prace remontowe i modernizacyjne</li>
+                    </ul>
+                    <p>Zakres konkretnego zlecenia określany jest indywidualnie w Wycenie lub Umowie. Wykonawca zastrzega sobie prawo odmowy przyjęcia zlecenia bez podania przyczyny.</p>
+                </div>
+            </div>
+
+            <!-- §3 Zlecenie i umowa -->
+            <div class="section-block" id="r-zamowienie">
+                <div class="section-header">
+                    <div class="section-num">§3</div>
+                    <div class="section-title">Zlecenie i zawarcie umowy</div>
+                </div>
+                <div class="section-body">
+                    <h3>Proces zlecenia:</h3>
+                    <ol>
+                        <li>Klient składa zapytanie (formularz, telefon, e-mail)</li>
+                        <li>Wykonawca przeprowadza bezpłatną wizję lokalną lub konsultację</li>
+                        <li>Wykonawca przygotowuje i przesyła Wycenę w ciągu 3–5 dni roboczych</li>
+                        <li>Klient akceptuje Wycenę pisemnie lub e-mailem</li>
+                        <li>Strony podpisują Umowę i ustalają termin rozpoczęcia prac</li>
+                    </ol>
+                    <h3>Ważne zasady:</h3>
+                    <ul>
+                        <li>Wycena jest szacunkowa i może ulec zmianie w przypadku odkrycia nieprzewidzianych prac dodatkowych</li>
+                        <li>Wszelkie zmiany zakresu prac po podpisaniu Umowy wymagają pisemnego aneksu</li>
+                        <li>Do zawarcia Umowy wymagane jest ukończenie 18 lat lub posiadanie stosownego pełnomocnictwa</li>
+                    </ul>
+                    <div class="callout info">
+                        <div class="callout-icon">💡</div>
+                        <p>W przypadku prac o wartości powyżej 5 000 zł wymagane jest podpisanie Umowy pisemnej. Dla mniejszych zleceń wystarczy potwierdzenie e-mailem lub SMS.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- §4 Płatności -->
+            <div class="section-block" id="r-platnosci">
+                <div class="section-header">
+                    <div class="section-num">§4</div>
+                    <div class="section-title">Płatności i ceny</div>
+                </div>
+                <div class="section-body">
+                    <h3>Harmonogram płatności:</h3>
+                    <ul>
+                        <li><strong>Zaliczka:</strong> 30–50% wartości zlecenia przy podpisaniu Umowy – pokrywa materiały</li>
+                        <li><strong>Płatności etapowe:</strong> po zakończeniu każdego uzgodnionego etapu prac</li>
+                        <li><strong>Płatność końcowa:</strong> pozostała kwota przy odbiorze końcowym i podpisaniu protokołu odbioru</li>
+                    </ul>
+                    <h3>Formy płatności:</h3>
+                    <ul>
+                        <li>Przelew bankowy na rachunek wskazany na fakturze</li>
+                        <li>Gotówka (do kwoty dopuszczalnej przepisami prawa)</li>
+                        <li>Inne – po uzgodnieniu z Wykonawcą</li>
+                    </ul>
+                    <h3>Opóźnienia w płatnościach:</h3>
+                    <p>W przypadku opóźnienia płatności Wykonawca ma prawo:</p>
+                    <ul>
+                        <li>Naliczać odsetki ustawowe za opóźnienie (art. 481 KC)</li>
+                        <li>Wstrzymać prace do czasu uregulowania należności</li>
+                        <li>Odstąpić od Umowy po bezskutecznym upływie 14-dniowego wezwania do zapłaty</li>
+                    </ul>
+                    <div class="callout warn">
+                        <div class="callout-icon">⚠️</div>
+                        <p>Ceny w Wycenie nie zawierają kosztów dodatkowych prac odkrytych w trakcie realizacji (np. zniszczona instalacja, zawilgocenia). O każdej zmianie kosztów Klient jest informowany z wyprzedzeniem.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- §5 Realizacja -->
+            <div class="section-block" id="r-realizacja">
+                <div class="section-header">
+                    <div class="section-num">§5</div>
+                    <div class="section-title">Realizacja prac</div>
+                </div>
+                <div class="section-body">
+                    <h3>Obowiązki Wykonawcy:</h3>
+                    <ul>
+                        <li>Wykonanie prac zgodnie z zakresem określonym w Umowie, sztuką budowlaną i obowiązującymi normami</li>
+                        <li>Informowanie Klienta o postępie prac i ewentualnych problemach</li>
+                        <li>Utrzymanie porządku na placu budowy/w miejscu wykonywania prac</li>
+                        <li>Posiadanie aktualnego ubezpieczenia OC</li>
+                        <li>Wykonanie prac w uzgodnionym terminie (chyba że opóźnienie wynika z przyczyn niezależnych od Wykonawcy)</li>
+                    </ul>
+                    <h3>Obowiązki Klienta:</h3>
+                    <ul>
+                        <li>Zapewnienie dostępu do miejsca realizacji prac w uzgodnionych godzinach (7:00–17:00 pon.–pt.)</li>
+                        <li>Terminowe dokonywanie płatności zgodnie z harmonogramem</li>
+                        <li>Zabezpieczenie lub usunięcie wartościowych przedmiotów z obszaru robót</li>
+                        <li>Zapewnienie dostępu do energii elektrycznej i wody (koszty po stronie Klienta)</li>
+                        <li>Niezwłoczne zgłaszanie uwag do prac w trakcie ich realizacji</li>
+                    </ul>
+                    <p>Termin zakończenia prac może ulec zmianie z przyczyn niezależnych od Wykonawcy (złe warunki atmosferyczne, niedostępność materiałów, zmiany w projekcie). O opóźnieniu Wykonawca informuje Klienta niezwłocznie.</p>
+                </div>
+            </div>
+
+            <!-- §6 Gwarancja -->
+            <div class="section-block" id="r-gwarancja">
+                <div class="section-header">
+                    <div class="section-num">§6</div>
+                    <div class="section-title">Gwarancja i rękojmia</div>
+                </div>
+                <div class="section-body">
+                    <div class="callout ok">
+                        <div class="callout-icon">🛡️</div>
+                        <p><strong>Wykonawca udziela gwarancji na wykonane prace przez okres 24 miesięcy</strong> od daty odbioru końcowego potwierdzonego protokołem odbioru.</p>
+                    </div>
+                    <h3>Gwarancja obejmuje:</h3>
+                    <ul>
+                        <li>Wady wykonawcze – usterki wynikające z nieprawidłowego wykonania prac</li>
+                        <li>Wady materiałowe – gdy Wykonawca dostarczył materiały</li>
+                        <li>Nieszczelności, odspojenia, pęknięcia wynikające z wad wykonania</li>
+                    </ul>
+                    <h3>Gwarancja nie obejmuje:</h3>
+                    <ul>
+                        <li>Uszkodzeń mechanicznych spowodowanych przez Klienta lub osoby trzecie</li>
+                        <li>Normalnego zużycia eksploatacyjnego</li>
+                        <li>Szkód wynikających z użytkowania niezgodnego z przeznaczeniem</li>
+                        <li>Wad materiałów dostarczonych przez Klienta</li>
+                        <li>Uszkodzeń wynikających z zalania, pożaru, sił wyższych</li>
+                    </ul>
+                    <p>Rękojmia za wady fizyczne przysługuje Klientowi na podstawie przepisów Kodeksu Cywilnego (art. 556 i następne KC) przez okres 2 lat od odbioru.</p>
+                </div>
+            </div>
+
+            <!-- §7 Reklamacje -->
+            <div class="section-block" id="r-reklamacje">
+                <div class="section-header">
+                    <div class="section-num">§7</div>
+                    <div class="section-title">Reklamacje</div>
+                </div>
+                <div class="section-body">
+                    <h3>Jak złożyć reklamację:</h3>
+                    <ol>
+                        <li>Zgłoś wadę niezwłocznie po jej odkryciu (pisemnie lub e-mailem)</li>
+                        <li>Opisz wadę i dołącz dokumentację fotograficzną</li>
+                        <li>Podaj dane kontaktowe i numer umowy lub datę zlecenia</li>
+                    </ol>
+                    <h3>Terminy rozpatrzenia:</h3>
+                    <ul>
+                        <li><strong>Potwierdzenie przyjęcia reklamacji:</strong> 3 dni robocze od wpłynięcia</li>
+                        <li><strong>Decyzja o reklamacji:</strong> 14 dni roboczych od wpłynięcia</li>
+                        <li><strong>Usunięcie wad:</strong> w terminie uzgodnionym z Klientem (zwykle do 30 dni)</li>
+                    </ul>
+                    <h3>Kontakt do reklamacji:</h3>
+                    <p>E-mail: <a href="mailto:[EMAIL]">[EMAIL]</a> · Telefon: <a href="tel:+48[TELEFON]">[TELEFON]</a></p>
+                    <p>Adres korespondencyjny: [ADRES FIRMY]</p>
+                </div>
+            </div>
+
+            <!-- §8 Odpowiedzialność -->
+            <div class="section-block" id="r-odpowiedzialnosc">
+                <div class="section-header">
+                    <div class="section-num">§8</div>
+                    <div class="section-title">Odpowiedzialność</div>
+                </div>
+                <div class="section-body">
+                    <p>Wykonawca ponosi odpowiedzialność za szkody wyrządzone w trakcie realizacji prac wyłącznie do wysokości wartości zlecenia, chyba że szkoda wynikła z rażącego niedbalstwa lub umyślnego działania.</p>
+                    <p>Wykonawca posiada ubezpieczenie OC prowadzonej działalności. Na żądanie Klienta przedstawia aktualną polisę ubezpieczeniową.</p>
+                    <p>Wykonawca nie ponosi odpowiedzialności za:</p>
+                    <ul>
+                        <li>Szkody wynikłe z podania przez Klienta nieprawidłowych informacji lub ukrycia wad obiektu</li>
+                        <li>Opóźnienia spowodowane siłą wyższą (powódź, pożar, pandemia, strajki, itp.)</li>
+                        <li>Wady materiałów dostarczonych przez Klienta</li>
+                        <li>Decyzje administracyjne blokujące realizację prac</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- §9 Odstąpienie -->
+            <div class="section-block" id="r-odstapienie">
+                <div class="section-header">
+                    <div class="section-num">§9</div>
+                    <div class="section-title">Odstąpienie od umowy</div>
+                </div>
+                <div class="section-body">
+                    <h3>Klient może odstąpić od Umowy:</h3>
+                    <ul>
+                        <li>W przypadku konsumenckiej umowy zawartej na odległość lub poza lokalem – w ciągu 14 dni (ustawa o prawach konsumenta)</li>
+                        <li>Z winy Wykonawcy – gdy Wykonawca nie przystąpił do prac w ciągu 14 dni od uzgodnionego terminu bez powiadomienia Klienta</li>
+                        <li>Za porozumieniem stron – w dowolnym momencie</li>
+                    </ul>
+                    <h3>Skutki odstąpienia przez Klienta bez winy Wykonawcy:</h3>
+                    <ul>
+                        <li>Klient zobowiązany do zapłaty za prace już wykonane (rozliczenie proporcjonalne)</li>
+                        <li>Klient zobowiązany do zwrotu wartości zakupionych materiałów lub ich przejęcia</li>
+                        <li>Wykonawca zatrzymuje zaliczkę do wysokości poniesionych kosztów</li>
+                    </ul>
+                    <div class="callout warn">
+                        <div class="callout-icon">⚠️</div>
+                        <p>Odstąpienie od Umowy wymaga formy pisemnej pod rygorem nieważności. Złożenie oświadczenia e-mailem jest dopuszczalne przy wyraźnym potwierdzeniu przez Wykonawcę.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- §10 Postanowienia końcowe -->
+            <div class="section-block" id="r-postanowienia">
+                <div class="section-header">
+                    <div class="section-num">§10</div>
+                    <div class="section-title">Postanowienia końcowe</div>
+                </div>
+                <div class="section-body">
+                    <ul>
+                        <li>Regulamin wchodzi w życie z dniem [DATA] i zastępuje wszelkie wcześniejsze regulaminy</li>
+                        <li>W sprawach nieuregulowanych Regulaminem zastosowanie mają przepisy Kodeksu Cywilnego oraz innych powszechnie obowiązujących aktów prawnych</li>
+                        <li>Wykonawca zastrzega prawo do zmiany Regulaminu. Zmiany wchodzą w życie po 14 dniach od publikacji na stronie internetowej</li>
+                        <li>Wszelkie spory wynikające z Umów będą rozstrzygane przez sąd właściwy dla siedziby Wykonawcy</li>
+                        <li>Klient będący konsumentem ma prawo skorzystać z pozasądowego rozwiązywania sporów (ODR/UOKiK)</li>
+                    </ul>
+                    <p>Regulamin sporządzony w języku polskim. Wersja obowiązująca dostępna na stronie internetowej Wykonawcy.</p>
+                </div>
+            </div>
+
+        </div><!-- /doc-regulamin -->
+
+
+        <!-- ══════════════════════════════════════
+             DOKUMENT 2: POLITYKA PRYWATNOŚCI
+        ══════════════════════════════════════ -->
+        <div class="doc-section" id="doc-polityka" role="tabpanel" aria-labelledby="tab-polityka">
+
+            <div class="doc-meta">
+                <span class="meta-chip"><span class="dot"></span>RODO 2016/679</span>
+                <span class="meta-chip"><span class="dot"></span>Aktualizacja: luty 2026</span>
+            </div>
+
+            <div class="callout info">
+                <div class="callout-icon">🔒</div>
+                <p>Twoje dane osobowe są przetwarzane zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 (RODO). Nie sprzedajemy danych i nie przekazujemy ich podmiotom trzecim bez Twojej zgody.</p>
+            </div>
+
+            <!-- §1 Administrator -->
+            <div class="section-block" id="p-administrator">
+                <div class="section-header">
+                    <div class="section-num">1</div>
+                    <div class="section-title">Administrator danych osobowych</div>
+                </div>
+                <div class="section-body">
+                    <p>Administratorem Twoich danych osobowych jest:</p>
+                    <p><strong>[NAZWA FIRMY]</strong><br>
+                    [ADRES]<br>
+                    NIP: [NIP]<br>
+                    E-mail: <a href="mailto:[EMAIL]">[EMAIL]</a><br>
+                    Tel: <a href="tel:+48[TELEFON]">[TELEFON]</a></p>
+                </div>
+            </div>
+
+            <!-- §2 Dane -->
+            <div class="section-block" id="p-dane">
+                <div class="section-header">
+                    <div class="section-num">2</div>
+                    <div class="section-title">Zbierane dane osobowe</div>
+                </div>
+                <div class="section-body">
+                    <h3>Formularz kontaktowy / zlecenie:</h3>
+                    <ul>
+                        <li>Imię i nazwisko</li>
+                        <li>Numer telefonu</li>
+                        <li>Adres e-mail</li>
+                        <li>Adres realizacji (miejscowość)</li>
+                        <li>Opis zlecenia</li>
+                    </ul>
+                    <h3>Automatycznie (techniczne):</h3>
+                    <ul>
+                        <li>Adres IP (anonimizowany)</li>
+                        <li>Typ i wersja przeglądarki</li>
+                        <li>Data i czas odwiedzin</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- §3 Podstawa prawna -->
+            <div class="section-block" id="p-podstawa">
+                <div class="section-header">
+                    <div class="section-num">3</div>
+                    <div class="section-title">Podstawa prawna i cel przetwarzania</div>
+                </div>
+                <div class="section-body">
+                    <table class="def-table" role="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Cel</th>
+                                <th scope="col">Podstawa (art. 6 RODO)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Odpowiedź na zapytanie</td>
+                                <td>Art. 6 ust. 1 lit. b – działania przed zawarciem umowy</td>
+                            </tr>
+                            <tr>
+                                <td>Realizacja umowy</td>
+                                <td>Art. 6 ust. 1 lit. b – wykonanie umowy</td>
+                            </tr>
+                            <tr>
+                                <td>Dokumentacja księgowa</td>
+                                <td>Art. 6 ust. 1 lit. c – obowiązek prawny</td>
+                            </tr>
+                            <tr>
+                                <td>Ochrona przed roszczeniami</td>
+                                <td>Art. 6 ust. 1 lit. f – prawnie uzasadniony interes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- §4 Okres -->
+            <div class="section-block" id="p-okres">
+                <div class="section-header">
+                    <div class="section-num">4</div>
+                    <div class="section-title">Okres przechowywania danych</div>
+                </div>
+                <div class="section-body">
+                    <ul>
+                        <li><strong>Zapytania bez umowy:</strong> do 12 miesięcy</li>
+                        <li><strong>Dane z zrealizowanej umowy:</strong> 5 lat od końca roku podatkowego</li>
+                        <li><strong>Dokumenty księgowe:</strong> 5 lat (wymóg podatkowy)</li>
+                        <li><strong>Roszczenia:</strong> do upływu terminu przedawnienia</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- §5 Odbiorcy -->
+            <div class="section-block" id="p-odbiorcy">
+                <div class="section-header">
+                    <div class="section-num">5</div>
+                    <div class="section-title">Odbiorcy danych</div>
+                </div>
+                <div class="section-body">
+                    <p>Dane mogą być przekazywane wyłącznie:</p>
+                    <ul>
+                        <li><strong>Formspree</strong> – obsługa formularza kontaktowego (USA, standardowe klauzule umowne)</li>
+                        <li><strong>Biuro rachunkowe</strong> – wyłącznie w zakresie obsługi finansowej</li>
+                        <li><strong>Organy publiczne</strong> – gdy wymagają tego przepisy prawa</li>
+                    </ul>
+                    <p>Nie sprzedajemy danych osobowych podmiotom trzecim.</p>
+                </div>
+            </div>
+
+            <!-- §6 Prawa -->
+            <div class="section-block" id="p-prawa">
+                <div class="section-header">
+                    <div class="section-num">6</div>
+                    <div class="section-title">Twoje prawa</div>
+                </div>
+                <div class="section-body">
+                    <div class="rights-grid">
+                        <div class="right-card">
+                            <div class="right-title">✅ Dostęp</div>
+                            <p>Prawo do informacji o zakresie przetwarzanych danych</p>
+                        </div>
+                        <div class="right-card">
+                            <div class="right-title">✏️ Sprostowanie</div>
+                            <p>Prawo do poprawienia nieprawidłowych danych</p>
+                        </div>
+                        <div class="right-card">
+                            <div class="right-title">🗑️ Usunięcie</div>
+                            <p>Prawo do bycia zapomnianym (gdy brak podstawy)</p>
+                        </div>
+                        <div class="right-card">
+                            <div class="right-title">⏸️ Ograniczenie</div>
+                            <p>Prawo do wstrzymania przetwarzania</p>
+                        </div>
+                        <div class="right-card">
+                            <div class="right-title">📦 Przenoszenie</div>
+                            <p>Prawo do otrzymania danych w strukturyzowanym formacie</p>
+                        </div>
+                        <div class="right-card">
+                            <div class="right-title">🚫 Sprzeciw</div>
+                            <p>Prawo sprzeciwu wobec prawnie uzasadnionego interesu</p>
+                        </div>
+                    </div>
+                    <p>Aby skorzystać z praw, skontaktuj się: <a href="mailto:[EMAIL]">[EMAIL]</a>. Odpowiadamy w ciągu 30 dni.</p>
+                    <p>Przysługuje Ci skarga do <strong>Prezesa UODO</strong> – ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl" target="_blank" rel="noopener noreferrer">uodo.gov.pl</a></p>
+                </div>
+            </div>
+
+            <!-- §7 Cookies -->
+            <div class="section-block" id="p-cookies">
+                <div class="section-header">
+                    <div class="section-num">7</div>
+                    <div class="section-title">Pliki cookies</div>
+                </div>
+                <div class="section-body">
+                    <p>Strona używa plików cookies w zakresie:</p>
+                    <ul>
+                        <li><strong>Niezbędne</strong> – prawidłowe działanie strony (nie wymagają zgody)</li>
+                        <li><strong>Analityczne</strong> – anonimowe statystyki ruchu (wymagają zgody)</li>
+                    </ul>
+                    <p>Zarządzaj cookies w ustawieniach przeglądarki. Wyłączenie może ograniczyć funkcjonalność strony.</p>
+                </div>
+            </div>
+
+            <!-- §8 Bezpieczeństwo -->
+            <div class="section-block" id="p-bezpieczenstwo">
+                <div class="section-header">
+                    <div class="section-num">8</div>
+                    <div class="section-title">Bezpieczeństwo danych</div>
+                </div>
+                <div class="section-body">
+                    <ul>
+                        <li>Szyfrowanie transmisji (SSL/TLS – protokół HTTPS)</li>
+                        <li>Kontrola dostępu – tylko upoważnione osoby</li>
+                        <li>Regularne aktualizacje zabezpieczeń</li>
+                        <li>Procedury reagowania na naruszenia danych</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div><!-- /doc-polityka -->
+
+
+        <!-- ══════════════════════════════════════
+             DOKUMENT 3: RODO / KLAUZULA INFORMACYJNA
+        ══════════════════════════════════════ -->
+        <div class="doc-section" id="doc-rodo" role="tabpanel" aria-labelledby="tab-rodo">
+
+            <div class="doc-meta">
+                <span class="meta-chip"><span class="dot"></span>Art. 13 RODO</span>
+                <span class="meta-chip"><span class="dot"></span>Obowiązek informacyjny</span>
+            </div>
+
+            <div class="callout info">
+                <div class="callout-icon">📋</div>
+                <p>Poniższa klauzula informacyjna jest przekazywana zgodnie z art. 13 Rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. (RODO) w momencie zbierania danych osobowych.</p>
+            </div>
+
+            <!-- 1. Administrator -->
+            <div class="section-block" id="d-administrator">
+                <div class="section-header">
+                    <div class="section-num">1</div>
+                    <div class="section-title">Administrator danych osobowych</div>
+                </div>
+                <div class="section-body">
+                    <p>Administratorem danych osobowych jest <strong>[NAZWA FIRMY]</strong>, [ADRES], e-mail: <a href="mailto:[EMAIL]">[EMAIL]</a>, tel.: <a href="tel:+48[TELEFON]">[TELEFON]</a>.</p>
+                    <p>Administrator nie wyznaczył Inspektora Ochrony Danych. W sprawach dotyczących przetwarzania danych osobowych należy kontaktować się bezpośrednio z Administratorem.</p>
+                </div>
+            </div>
+
+            <!-- 2. Cel -->
+            <div class="section-block" id="d-cel">
+                <div class="section-header">
+                    <div class="section-num">2</div>
+                    <div class="section-title">Cel i podstawa prawna przetwarzania</div>
+                </div>
+                <div class="section-body">
+                    <p>Dane osobowe przetwarzane są w celu:</p>
+                    <ol>
+                        <li><strong>Podjęcia działań na żądanie osoby przed zawarciem umowy</strong> – odpowiedź na zapytanie, przygotowanie wyceny (art. 6 ust. 1 lit. b RODO)</li>
+                        <li><strong>Zawarcia i wykonania umowy o świadczenie usług budowlanych</strong> (art. 6 ust. 1 lit. b RODO)</li>
+                        <li><strong>Wypełnienia obowiązku prawnego</strong> – wystawianie dokumentów sprzedaży, archiwizacja dokumentów (art. 6 ust. 1 lit. c RODO)</li>
+                        <li><strong>Realizacji prawnie uzasadnionych interesów</strong> – dochodzenia lub obrony przed roszczeniami, prowadzenia korespondencji (art. 6 ust. 1 lit. f RODO)</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- 3. Prawa -->
+            <div class="section-block" id="d-prawa">
+                <div class="section-header">
+                    <div class="section-num">3</div>
+                    <div class="section-title">Prawa osoby, której dane dotyczą</div>
+                </div>
+                <div class="section-body">
+                    <p>Osobie, której dane dotyczą, przysługuje prawo do:</p>
+                    <ul>
+                        <li>Dostępu do swoich danych oraz otrzymania ich kopii</li>
+                        <li>Sprostowania (poprawiania) swoich danych</li>
+                        <li>Usunięcia danych (w przypadkach określonych w art. 17 RODO)</li>
+                        <li>Ograniczenia przetwarzania danych</li>
+                        <li>Wniesienia sprzeciwu wobec przetwarzania danych opartego na art. 6 ust. 1 lit. f RODO</li>
+                        <li>Przenoszenia danych</li>
+                        <li>Cofnięcia zgody w dowolnym momencie (gdy przetwarzanie oparte jest na zgodzie)</li>
+                        <li>Wniesienia skargi do organu nadzorczego: Prezes UODO, ul. Stawki 2, 00-193 Warszawa</li>
+                    </ul>
+                    <p>Podanie danych osobowych jest dobrowolne, jednak niezbędne do udzielenia odpowiedzi na zapytanie lub zawarcia umowy. Brak podania danych uniemożliwia realizację tych celów.</p>
+                </div>
+            </div>
+
+            <!-- 4. Okres -->
+            <div class="section-block" id="d-okres">
+                <div class="section-header">
+                    <div class="section-num">4</div>
+                    <div class="section-title">Okres przechowywania danych</div>
+                </div>
+                <div class="section-body">
+                    <p>Dane osobowe będą przechowywane przez okres:</p>
+                    <ul>
+                        <li><strong>Do zawarcia umowy lub maksymalnie 12 miesięcy</strong> – w przypadku zapytań, z których nie wynikła umowa</li>
+                        <li><strong>Przez okres trwania umowy i 5 lat po jej zakończeniu</strong> – dane niezbędne do realizacji umowy i celów podatkowych</li>
+                        <li><strong>Do czasu przedawnienia roszczeń</strong> – dane niezbędne do ewentualnego dochodzenia lub obrony przed roszczeniami</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 5. Źródło -->
+            <div class="section-block" id="d-zrodlo">
+                <div class="section-header">
+                    <div class="section-num">5</div>
+                    <div class="section-title">Źródło i kategorie danych</div>
+                </div>
+                <div class="section-body">
+                    <p>Dane osobowe pozyskiwane są bezpośrednio od osoby, której dotyczą – za pośrednictwem:</p>
+                    <ul>
+                        <li>Formularza kontaktowego na stronie internetowej</li>
+                        <li>Kontaktu telefonicznego</li>
+                        <li>Korespondencji e-mail</li>
+                        <li>Bezpośredniego kontaktu (wizja lokalna, spotkanie)</li>
+                    </ul>
+                    <p>Administrator nie przetwarza szczególnych kategorii danych osobowych (art. 9 RODO) ani danych dotyczących wyroków skazujących (art. 10 RODO).</p>
+                    <p>Dane nie podlegają zautomatyzowanemu podejmowaniu decyzji ani profilowaniu.</p>
+                </div>
+            </div>
+
+        </div><!-- /doc-rodo -->
+
+    </div><!-- /content -->
+</div><!-- /layout -->
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="page-footer" role="contentinfo">
+    <p>© 2026 [NAZWA FIRMY] · [ADRES]</p>
+    <p>
+        <a href="index.htm">Strona główna</a> ·
+        <a href="mailto:[EMAIL]">[EMAIL]</a> ·
+        <a href="tel:+48[TELEFON]">[TELEFON]</a>
+    </p>
+</footer>
+
+<script>
+    // ===== DOCUMENT SWITCHER =====
+    const docTitles = {
+        regulamin: 'Regulamin świadczenia usług',
+        polityka:  'Polityka Prywatności',
+        rodo:      'Klauzula Informacyjna RODO'
+    };
+
+    const docSubtitles = {
+        regulamin: '[NAZWA FIRMY] · Usługi budowlane i wykończeniowe · Obowiązuje od momentu złożenia zlecenia.',
+        polityka:  '[NAZWA FIRMY] · Zasady przetwarzania danych osobowych zgodnie z RODO.',
+        rodo:      '[NAZWA FIRMY] · Obowiązek informacyjny zgodnie z art. 13 RODO.'
+    };
+
+    function switchDoc(docId) {
+        // Hide all sections
+        document.querySelectorAll('.doc-section').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.doc-tab').forEach(el => {
+            el.classList.remove('active');
+            el.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('[id^="toc-"]').forEach(el => el.style.display = 'none');
+
+        // Show selected
+        document.getElementById('doc-' + docId).classList.add('active');
+        document.getElementById('toc-' + docId).style.display = 'block';
+        document.querySelector('[data-doc="' + docId + '"]').classList.add('active');
+        document.querySelector('[data-doc="' + docId + '"]').setAttribute('aria-selected', 'true');
+
+        // Update hero
+        document.getElementById('doc-title').textContent   = docTitles[docId];
+        document.getElementById('doc-subtitle').textContent = docSubtitles[docId];
+
+        // Scroll to top of content
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Update URL hash
+        history.replaceState(null, '', '#' + docId);
+    }
+
+    // ===== MOBILE SIDEBAR TOGGLE =====
+    function toggleSidebar() {
+        const card    = document.getElementById('sidebar-card');
+        const toggle  = document.querySelector('.mobile-nav-toggle');
+        const sidebar = document.querySelector('.sidebar');
+        const isOpen  = sidebar.classList.contains('open');
+
+        if (isOpen) {
+            sidebar.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+        } else {
+            sidebar.classList.add('open');
+            toggle.setAttribute('aria-expanded', 'true');
+        }
+    }
+
+    // ===== ACTIVE NAV HIGHLIGHT (IntersectionObserver) =====
+    function initNavHighlight() {
+        const links    = document.querySelectorAll('.sidebar-nav a');
+        const sections = document.querySelectorAll('.section-block[id]');
+
+        if (!sections.length) return;
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    links.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                    });
+                }
+            });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+
+        sections.forEach(s => observer.observe(s));
+    }
+
+    // ===== INIT =====
+    document.addEventListener('DOMContentLoaded', () => {
+        // Check URL hash for direct doc link
+        const hash = location.hash.replace('#', '');
+        if (['regulamin', 'polityka', 'rodo'].includes(hash)) {
+            switchDoc(hash);
+        }
+
+        initNavHighlight();
+
+        // Mobile: show toggle button
+        if (window.innerWidth <= 1024) {
+            document.querySelector('.mobile-nav-toggle').style.display = 'inline-flex';
+        }
+    });
+</script>
+</body>
+</html>

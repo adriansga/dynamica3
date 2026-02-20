@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[NAZWA FIRMY] – Budowa i remonty w [REGION] | Rzetelny wykonawca pod klucz</title>
+    <meta name="description" content="[NAZWA FIRMY] – profesjonalne usługi budowlane i remontowe w [REGION]. Budowa domów, remonty generalne, wykończenia pod klucz. Zadzwoń i uzyskaj bezpłatną wycenę!">
+    <meta name="theme-color" content="#1D4ED8">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="[NAZWA FIRMY] – Rzetelny wykonawca budowlany">
+    <meta property="og:description" content="Budowa domów, remonty i wykończenia pod klucz w [REGION]. Bezpłatna wycena w 48h.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://[DOMENA].pl/">
+    <meta property="og:image" content="https://[DOMENA].pl/og-image.jpg">
+
+    <!-- Favicon SVG -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231D4ED8'/><text x='16' y='22' text-anchor='middle' font-size='18' font-weight='700' font-family='sans-serif' fill='white'>B</text></svg>">
+
+    <!-- Fonts async -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"></noscript>
+
+    <style>
+    /* ===================================
+       DESIGN TOKENS
+    =================================== */
+    :root {
+        --primary:        #1D4ED8;
+        --primary-dark:   #1E3A8A;
+        --primary-light:  #EFF6FF;
+        --primary-mid:    #BFDBFE;
+        --accent:         #F59E0B;    /* pomarańczowy akcent – budowlanka */
+        --accent-dark:    #D97706;
+        --bg:             #FFFFFF;
+        --bg-2:           #F8FAFC;
+        --bg-3:           #F1F5F9;
+        --card-bg:        #FFFFFF;
+        --border:         #E2E8F0;
+        --text:           #0F172A;
+        --text-2:         #475569;
+        --text-3:         #94A3B8;
+        --success:        #16A34A;
+        --nav-h:          72px;
+        --radius:         10px;
+        --radius-lg:      18px;
+        --radius-xl:      24px;
+        --shadow-sm:      0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+        --shadow-md:      0 4px 20px rgba(0,0,0,.08);
+        --shadow-lg:      0 12px 40px rgba(0,0,0,.12);
+        --transition:     all .3s ease;
+        --section-pad:    100px 24px;
+    }
+
+    /* ===================================
+       BASE
+    =================================== */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+    body {
+        font-family:'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        background:var(--bg);
+        color:var(--text);
+        line-height:1.7;
+        -webkit-font-smoothing:antialiased;
+        overflow-x:hidden;
+    }
+    img { display:block; max-width:100%; }
+    a { color:inherit; text-decoration:none; }
+    button { cursor:pointer; font-family:inherit; }
+
+    .skip-link {
+        position:absolute; left:-9999px; top:4px;
+        background:var(--primary); color:#fff;
+        padding:8px 16px; border-radius:6px; z-index:9999;
+        font-weight:600; font-size:.9rem;
+    }
+    .skip-link:focus { left:16px; }
+
+    .container { max-width:1200px; margin:0 auto; padding:0 24px; }
+
+    /* ===================================
+       TYPOGRAPHY HELPERS
+    =================================== */
+    .section-label {
+        display:inline-flex; align-items:center; gap:8px;
+        font-size:.75rem; font-weight:700;
+        text-transform:uppercase; letter-spacing:.1em;
+        color:var(--primary);
+        margin-bottom:14px;
+    }
+    .section-label::before {
+        content:'';
+        width:20px; height:3px;
+        background:var(--primary); border-radius:2px;
+        flex-shrink:0;
+    }
+    .section-title {
+        font-size:clamp(1.7rem, 3.5vw, 2.4rem);
+        font-weight:800;
+        letter-spacing:-.03em;
+        line-height:1.2;
+        color:var(--text);
+    }
+    .section-title em { color:var(--primary); font-style:normal; }
+    .section-subtitle {
+        font-size:1rem; color:var(--text-2);
+        max-width:540px; margin-top:14px; line-height:1.75;
+    }
+    .section-head { margin-bottom:56px; }
+    .section-head.center { text-align:center; }
+    .section-head.center .section-label { justify-content:center; }
+    .section-head.center .section-subtitle { margin:14px auto 0; }
+
+    /* ===================================
+       BUTTONS
+    =================================== */
+    .btn {
+        display:inline-flex; align-items:center; gap:8px;
+        padding:14px 28px; border-radius:50px;
+        font-weight:600; font-size:.95rem;
+        border:2px solid transparent;
+        transition:var(--transition);
+        white-space:nowrap;
+        position:relative; overflow:hidden;
+    }
+    .btn::before {
+        content:''; position:absolute;
+        top:0; left:-100%; width:100%; height:100%;
+        background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+        transition:left .5s;
+    }
+    .btn:hover::before { left:100%; }
+
+    .btn-primary {
+        background:var(--primary); color:#fff;
+        box-shadow:0 4px 16px rgba(29,78,216,.35);
+    }
+    .btn-primary:hover {
+        background:var(--primary-dark);
+        transform:translateY(-2px);
+        box-shadow:0 8px 28px rgba(29,78,216,.45);
+    }
+    .btn-accent {
+        background:var(--accent); color:#fff;
+        box-shadow:0 4px 16px rgba(245,158,11,.35);
+    }
+    .btn-accent:hover {
+        background:var(--accent-dark);
+        transform:translateY(-2px);
+        box-shadow:0 8px 28px rgba(245,158,11,.45);
+    }
+    .btn-outline {
+        background:transparent; color:var(--primary);
+        border-color:var(--primary-mid);
+    }
+    .btn-outline:hover {
+        background:var(--primary-light);
+        border-color:var(--primary);
+        transform:translateY(-2px);
+    }
+    .btn svg { width:18px; height:18px; flex-shrink:0; }
+    .btn-micro {
+        display:block; font-size:.8rem; color:var(--text-3);
+        margin-top:10px; font-weight:400;
+    }
+
+    /* ===================================
+       NAV
+    =================================== */
+    #nav {
+        position:fixed; top:0; left:0; right:0;
+        height:var(--nav-h);
+        z-index:500;
+        transition:var(--transition);
+    }
+    #nav.scrolled {
+        background:rgba(255,255,255,.97);
+        backdrop-filter:blur(12px);
+        -webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--border);
+        box-shadow:var(--shadow-sm);
+    }
+    .nav-inner {
+        max-width:1200px; margin:0 auto;
+        padding:0 24px; height:100%;
+        display:flex; align-items:center; gap:24px;
+    }
+    .nav-logo {
+        display:flex; align-items:center; gap:10px;
+        text-decoration:none; flex-shrink:0;
+    }
+    .nav-logo-icon {
+        width:38px; height:38px;
+        background:var(--primary); border-radius:9px;
+        display:flex; align-items:center; justify-content:center;
+    }
+    .nav-logo-icon svg { width:22px; height:22px; fill:white; }
+    .nav-logo-text { font-size:1.1rem; font-weight:800; color:var(--text); letter-spacing:-.02em; }
+    .nav-logo-text span { color:var(--primary); }
+
+    .nav-links {
+        display:flex; align-items:center; gap:4px;
+        list-style:none; flex:1; justify-content:center;
+    }
+    .nav-links a {
+        padding:8px 14px; border-radius:8px;
+        font-size:.875rem; font-weight:500;
+        color:var(--text-2); transition:var(--transition);
+    }
+    .nav-links a:hover { background:var(--bg-3); color:var(--primary); }
+
+    .nav-cta { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+    .nav-phone {
+        font-size:.9rem; font-weight:700;
+        color:var(--text); text-decoration:none; transition:var(--transition);
+    }
+    .nav-phone:hover { color:var(--primary); }
+
+    .hamburger {
+        display:none; flex-direction:column; gap:5px;
+        padding:8px; background:none; border:none;
+        cursor:pointer;
+    }
+    .hamburger span {
+        display:block; width:24px; height:2px;
+        background:var(--text); border-radius:2px;
+        transition:var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+        display:none; position:fixed;
+        top:0; left:0; right:0; bottom:0;
+        background:rgba(255,255,255,.98);
+        backdrop-filter:blur(16px);
+        z-index:400; padding:calc(var(--nav-h) + 24px) 24px 40px;
+        flex-direction:column; gap:8px;
+        opacity:0; transform:translateY(-10px);
+        transition:opacity .3s ease, transform .3s ease;
+    }
+    .mobile-menu.open { display:flex; opacity:1; transform:translateY(0); }
+    .mobile-menu a {
+        padding:14px 16px; border-radius:10px;
+        font-size:1rem; font-weight:600;
+        color:var(--text); transition:var(--transition);
+        border:1px solid transparent;
+    }
+    .mobile-menu a:hover { background:var(--bg-3); border-color:var(--border); }
+    .mobile-menu .mobile-cta {
+        margin-top:auto;
+        display:flex; flex-direction:column; gap:10px;
+    }
+    .mobile-menu .btn { justify-content:center; }
+
+    /* ===================================
+       HERO
+    =================================== */
+    #hero {
+        min-height:100vh;
+        display:flex; flex-direction:column; justify-content:center;
+        position:relative; overflow:hidden;
+        padding:calc(var(--nav-h) + 60px) 0 80px;
+    }
+    .hero-bg {
+        position:absolute; inset:0;
+        background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80');
+        background-size:cover; background-position:center;
+        z-index:0;
+    }
+    .hero-overlay {
+        position:absolute; inset:0; z-index:1;
+        background:linear-gradient(
+            135deg,
+            rgba(15,23,42,.88) 0%,
+            rgba(29,78,216,.65) 50%,
+            rgba(15,23,42,.75) 100%
+        );
+    }
+    .hero-grid {
+        position:absolute; inset:0; z-index:2;
+        background-image:
+            linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+        background-size:60px 60px;
+    }
+    .hero-inner {
+        position:relative; z-index:3;
+        max-width:1200px; margin:0 auto;
+        padding:0 24px;
+        display:grid; grid-template-columns:1fr 440px;
+        gap:60px; align-items:center;
+    }
+
+    .hero-badge {
+        display:inline-flex; align-items:center; gap:8px;
+        background:rgba(245,158,11,.15);
+        border:1px solid rgba(245,158,11,.4);
+        border-radius:20px; padding:6px 14px;
+        font-size:.8rem; font-weight:600;
+        color:#FCD34D; margin-bottom:20px;
+    }
+    .hero-badge::before {
+        content:''; width:7px; height:7px;
+        border-radius:50%; background:#FCD34D;
+        animation:pulse-dot 2s infinite;
+        flex-shrink:0;
+    }
+    @keyframes pulse-dot {
+        0%,100% { opacity:1; transform:scale(1); }
+        50% { opacity:.5; transform:scale(1.3); }
+    }
+
+    .hero-title {
+        font-size:clamp(2rem, 5vw, 3.4rem);
+        font-weight:800; letter-spacing:-.04em;
+        line-height:1.1; color:#fff;
+        margin-bottom:20px;
+    }
+    .hero-title em { color:#FCD34D; font-style:normal; }
+
+    .hero-desc {
+        font-size:1.05rem; color:rgba(255,255,255,.8);
+        max-width:520px; line-height:1.75; margin-bottom:32px;
+    }
+
+    .hero-btns { display:flex; flex-wrap:wrap; gap:12px; }
+
+    .hero-stats {
+        display:flex; gap:24px; margin-top:40px;
+        padding-top:32px;
+        border-top:1px solid rgba(255,255,255,.12);
+    }
+    .stat { flex:1; }
+    .stat-num {
+        font-size:1.8rem; font-weight:800;
+        color:#fff; letter-spacing:-.03em;
+        line-height:1;
+    }
+    .stat-label { font-size:.78rem; color:rgba(255,255,255,.55); margin-top:4px; }
+
+    /* Hero card */
+    .hero-card {
+        background:rgba(255,255,255,.07);
+        border:1px solid rgba(255,255,255,.15);
+        backdrop-filter:blur(12px);
+        -webkit-backdrop-filter:blur(12px);
+        border-radius:var(--radius-xl);
+        padding:32px;
+    }
+    .hero-card-title {
+        font-size:.8rem; font-weight:700;
+        text-transform:uppercase; letter-spacing:.1em;
+        color:rgba(255,255,255,.5); margin-bottom:20px;
+    }
+    .hero-card-items { display:flex; flex-direction:column; gap:12px; }
+    .hero-card-item {
+        display:flex; align-items:flex-start; gap:14px;
+        background:rgba(255,255,255,.08);
+        border:1px solid rgba(255,255,255,.1);
+        border-radius:12px; padding:14px 16px;
+        transition:var(--transition);
+    }
+    .hero-card-item:hover {
+        background:rgba(255,255,255,.14);
+        border-color:rgba(245,158,11,.4);
+    }
+    .hci-icon {
+        flex-shrink:0; width:36px; height:36px;
+        background:var(--accent); border-radius:8px;
+        display:flex; align-items:center; justify-content:center;
+        font-size:1.1rem;
+    }
+    .hci-text { flex:1; }
+    .hci-title { font-size:.9rem; font-weight:700; color:#fff; }
+    .hci-sub { font-size:.78rem; color:rgba(255,255,255,.5); margin-top:2px; }
+
+    .hero-card-footer {
+        margin-top:20px; padding-top:20px;
+        border-top:1px solid rgba(255,255,255,.1);
+        text-align:center;
+    }
+    .hero-card-footer p { font-size:.8rem; color:rgba(255,255,255,.5); margin-bottom:10px; }
+
+    /* ===================================
+       TRUST BAR
+    =================================== */
+    .trust-bar {
+        background:var(--primary);
+        padding:18px 24px;
+    }
+    .trust-inner {
+        max-width:1200px; margin:0 auto;
+        display:flex; justify-content:center;
+        flex-wrap:wrap; gap:32px;
+    }
+    .trust-item {
+        display:flex; align-items:center; gap:10px;
+        font-size:.85rem; font-weight:500; color:rgba(255,255,255,.9);
+    }
+    .trust-item svg { width:18px; height:18px; fill:rgba(255,255,255,.7); flex-shrink:0; }
+
+    /* ===================================
+       SERVICES
+    =================================== */
+    #uslugi { padding:var(--section-pad); background:var(--bg-2); }
+
+    .services-grid {
+        display:grid; grid-template-columns:repeat(3, 1fr);
+        gap:20px;
+    }
+
+    .service-card {
+        background:var(--card-bg);
+        border:1px solid var(--border);
+        border-radius:var(--radius-lg);
+        padding:28px;
+        transition:var(--transition);
+        position:relative; overflow:hidden;
+        box-shadow:var(--shadow-sm);
+    }
+    .service-card::before {
+        content:''; position:absolute;
+        top:0; left:0; right:0; height:4px;
+        background:var(--primary);
+        transform:scaleX(0); transform-origin:left;
+        transition:transform .3s ease;
+    }
+    .service-card:hover {
+        transform:translateY(-6px);
+        border-color:var(--primary-mid);
+        box-shadow:var(--shadow-lg);
+    }
+    .service-card:hover::before { transform:scaleX(1); }
+
+    .service-icon {
+        width:52px; height:52px;
+        background:var(--primary-light);
+        border-radius:12px;
+        display:flex; align-items:center; justify-content:center;
+        font-size:1.5rem; margin-bottom:18px;
+        transition:var(--transition);
+    }
+    .service-card:hover .service-icon { background:var(--primary); font-size:1.6rem; }
+
+    .service-title {
+        font-size:1.05rem; font-weight:700;
+        color:var(--text); margin-bottom:10px;
+    }
+    .service-desc {
+        font-size:.875rem; color:var(--text-2); line-height:1.7;
+        margin-bottom:16px;
+    }
+    .service-result {
+        display:flex; align-items:center; gap:7px;
+        font-size:.8rem; font-weight:600; color:var(--success);
+        padding:7px 12px; background:#F0FDF4;
+        border-radius:20px; border:1px solid #BBF7D0;
+        width:fit-content;
+    }
+    .service-result::before { content:'✓'; }
+
+    /* ===================================
+       ABOUT
+    =================================== */
+    #o-nas { padding:var(--section-pad); }
+    .about-grid {
+        display:grid; grid-template-columns:1fr 1fr;
+        gap:80px; align-items:center;
+    }
+    .about-img-wrap { position:relative; }
+    .about-img {
+        width:100%; height:500px;
+        object-fit:cover; border-radius:var(--radius-xl);
+        box-shadow:var(--shadow-lg);
+    }
+    .about-badge-wrap {
+        position:absolute; bottom:-20px; right:-20px;
+        background:var(--primary);
+        border-radius:var(--radius-lg);
+        padding:20px 24px; color:#fff;
+        box-shadow:0 8px 30px rgba(29,78,216,.4);
+        text-align:center;
+        min-width:140px;
+    }
+    .about-badge-num {
+        font-size:2.2rem; font-weight:800;
+        letter-spacing:-.04em; line-height:1;
+    }
+    .about-badge-label { font-size:.78rem; opacity:.8; margin-top:4px; }
+
+    .about-exp-tag {
+        position:absolute; top:20px; left:-16px;
+        background:#fff; border:1px solid var(--border);
+        border-radius:12px; padding:12px 16px;
+        box-shadow:var(--shadow-md);
+        display:flex; align-items:center; gap:10px;
+    }
+    .about-exp-tag .icon { font-size:1.4rem; }
+    .about-exp-tag .text-big { font-size:1.1rem; font-weight:800; color:var(--text); }
+    .about-exp-tag .text-small { font-size:.75rem; color:var(--text-3); margin-top:1px; }
+
+    .about-checklist { list-style:none; margin:24px 0; display:flex; flex-direction:column; gap:12px; }
+    .about-checklist li {
+        display:flex; align-items:flex-start; gap:12px;
+        font-size:.9rem; color:var(--text-2);
+    }
+    .about-checklist li::before {
+        content:''; flex-shrink:0;
+        width:20px; height:20px;
+        background:var(--primary-light);
+        border:2px solid var(--primary-mid);
+        border-radius:50%;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D4ED8' stroke-width='3' stroke-linecap='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+        background-size:12px; background-repeat:no-repeat; background-position:center;
+        margin-top:2px;
+    }
+
+    .guarantee-strip {
+        display:flex; align-items:center; gap:16px;
+        background:var(--primary-light);
+        border:1px solid var(--primary-mid);
+        border-radius:var(--radius);
+        padding:16px 20px; margin-top:28px;
+    }
+    .guarantee-strip svg { width:28px; height:28px; fill:var(--primary); flex-shrink:0; }
+    .guarantee-strip .g-title { font-size:.95rem; font-weight:700; color:var(--text); }
+    .guarantee-strip .g-sub { font-size:.8rem; color:var(--text-2); margin-top:2px; }
+
+    /* ===================================
+       PORTFOLIO
+    =================================== */
+    #realizacje { padding:var(--section-pad); background:var(--bg-2); }
+
+    .portfolio-filters {
+        display:flex; flex-wrap:wrap; gap:8px;
+        justify-content:center; margin-bottom:40px;
+    }
+    .filter-btn {
+        padding:8px 20px; border-radius:20px;
+        font-size:.85rem; font-weight:600;
+        border:1.5px solid var(--border);
+        background:var(--bg); color:var(--text-2);
+        transition:var(--transition);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+        background:var(--primary);
+        border-color:var(--primary);
+        color:#fff;
+    }
+
+    .portfolio-grid {
+        display:grid;
+        grid-template-columns:repeat(3, 1fr);
+        gap:20px;
+    }
+    .portfolio-item {
+        border-radius:var(--radius-lg);
+        overflow:hidden;
+        position:relative;
+        aspect-ratio:4/3;
+        background:var(--bg-3);
+        box-shadow:var(--shadow-sm);
+    }
+    .portfolio-item img {
+        width:100%; height:100%;
+        object-fit:cover;
+        transition:transform .5s ease;
+    }
+    .portfolio-item:hover img { transform:scale(1.06); }
+    .portfolio-overlay {
+        position:absolute; inset:0;
+        background:linear-gradient(to top, rgba(15,23,42,.85) 0%, transparent 60%);
+        opacity:0; transition:var(--transition);
+        display:flex; flex-direction:column;
+        justify-content:flex-end; padding:20px;
+    }
+    .portfolio-item:hover .portfolio-overlay { opacity:1; }
+    .portfolio-overlay h4 { font-size:.95rem; font-weight:700; color:#fff; }
+    .portfolio-overlay span { font-size:.78rem; color:rgba(255,255,255,.65); margin-top:4px; }
+
+    .portfolio-tag {
+        position:absolute; top:12px; left:12px;
+        background:rgba(255,255,255,.9);
+        border-radius:20px; padding:4px 12px;
+        font-size:.72rem; font-weight:700;
+        color:var(--primary); letter-spacing:.04em;
+        text-transform:uppercase;
+    }
+
+    /* ===================================
+       PROCESS
+    =================================== */
+    #jak-dzialamy { padding:var(--section-pad); }
+
+    .process-grid {
+        display:grid; grid-template-columns:repeat(4,1fr);
+        gap:24px; position:relative;
+    }
+    .process-grid::before {
+        content:''; position:absolute;
+        top:36px; left:calc(12.5% + 28px);
+        right:calc(12.5% + 28px);
+        height:2px;
+        background:linear-gradient(90deg, var(--primary-mid), var(--primary));
+        z-index:0;
+    }
+
+    .process-step {
+        text-align:center; position:relative; z-index:1;
+    }
+    .step-num {
+        width:72px; height:72px; border-radius:50%;
+        background:var(--primary); color:#fff;
+        font-size:1.4rem; font-weight:800;
+        display:flex; align-items:center; justify-content:center;
+        margin:0 auto 20px;
+        border:4px solid var(--bg);
+        box-shadow:0 0 0 2px var(--primary-mid);
+        transition:var(--transition);
+    }
+    .process-step:hover .step-num {
+        background:var(--accent);
+        box-shadow:0 0 0 2px rgba(245,158,11,.4), 0 8px 20px rgba(245,158,11,.3);
+        transform:scale(1.08);
+    }
+    .step-title { font-size:1rem; font-weight:700; color:var(--text); margin-bottom:8px; }
+    .step-desc { font-size:.855rem; color:var(--text-2); line-height:1.65; }
+    .step-time {
+        display:inline-block; margin-top:10px;
+        font-size:.75rem; font-weight:600;
+        color:var(--primary); background:var(--primary-light);
+        padding:3px 10px; border-radius:20px;
+    }
+
+    /* ===================================
+       TESTIMONIALS
+    =================================== */
+    #opinie { padding:var(--section-pad); background:var(--bg-2); }
+
+    .reviews-grid {
+        display:grid; grid-template-columns:repeat(3,1fr);
+        gap:20px;
+    }
+    .review-card {
+        background:var(--card-bg);
+        border:1px solid var(--border);
+        border-radius:var(--radius-lg);
+        padding:28px;
+        box-shadow:var(--shadow-sm);
+        transition:var(--transition);
+        display:flex; flex-direction:column;
+    }
+    .review-card:hover {
+        border-color:var(--primary-mid);
+        box-shadow:var(--shadow-md);
+        transform:translateY(-4px);
+    }
+    .review-stars {
+        display:flex; gap:3px; margin-bottom:16px;
+        font-size:1rem; color:var(--accent);
+    }
+    .review-text {
+        font-size:.9rem; color:var(--text-2);
+        line-height:1.75; flex:1; font-style:italic;
+        margin-bottom:20px;
+        position:relative;
+    }
+    .review-text::before {
+        content:'"'; position:absolute;
+        top:-10px; left:-4px;
+        font-size:3rem; line-height:1;
+        color:var(--primary-mid);
+        font-family:Georgia, serif;
+    }
+    .review-author { display:flex; align-items:center; gap:12px; }
+    .review-avatar {
+        width:44px; height:44px; border-radius:50%;
+        object-fit:cover; border:2px solid var(--primary-mid);
+        flex-shrink:0;
+    }
+    .review-name { font-size:.9rem; font-weight:700; color:var(--text); }
+    .review-meta { font-size:.78rem; color:var(--text-3); margin-top:2px; }
+
+    .reviews-summary {
+        display:flex; align-items:center; justify-content:center;
+        gap:12px; margin-top:40px;
+        padding:20px; background:var(--bg);
+        border:1px solid var(--border); border-radius:var(--radius-lg);
+    }
+    .summary-num { font-size:2rem; font-weight:800; color:var(--text); letter-spacing:-.04em; }
+    .summary-stars { font-size:1.2rem; color:var(--accent); }
+    .summary-text { font-size:.85rem; color:var(--text-2); }
+
+    /* ===================================
+       FAQ
+    =================================== */
+    #faq { padding:var(--section-pad); }
+    .faq-wrap { max-width:780px; margin:0 auto; }
+
+    .faq-item {
+        border:1px solid var(--border);
+        border-radius:var(--radius);
+        overflow:hidden; margin-bottom:10px;
+        transition:var(--transition);
+    }
+    .faq-item.open { border-color:var(--primary-mid); }
+    .faq-item:hover { box-shadow:var(--shadow-sm); }
+
+    .faq-question {
+        width:100%; text-align:left;
+        display:flex; align-items:center; justify-content:space-between; gap:16px;
+        padding:18px 22px; background:none; border:none;
+        font-size:.95rem; font-weight:600;
+        color:var(--text); cursor:pointer;
+        transition:var(--transition);
+    }
+    .faq-question:hover { background:var(--bg-2); }
+    .faq-item.open .faq-question { color:var(--primary); background:var(--primary-light); }
+
+    .faq-icon {
+        flex-shrink:0; width:22px; height:22px;
+        background:var(--bg-3); border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        font-size:1.1rem; font-weight:700;
+        transition:transform .3s ease;
+        color:var(--text-2);
+    }
+    .faq-item.open .faq-icon { transform:rotate(45deg); background:var(--primary); color:#fff; }
+
+    .faq-answer {
+        max-height:0; overflow:hidden;
+        transition:max-height .4s ease;
+        padding:0 22px;
+    }
+    .faq-item.open .faq-answer { max-height:300px; padding-bottom:18px; }
+    .faq-answer p { font-size:.9rem; color:var(--text-2); line-height:1.75; }
+
+    /* ===================================
+       CONTACT
+    =================================== */
+    #kontakt { padding:var(--section-pad); background:var(--bg-2); }
+
+    .contact-grid {
+        display:grid; grid-template-columns:1fr 1.4fr;
+        gap:60px; align-items:start;
+    }
+
+    .contact-info { display:flex; flex-direction:column; gap:20px; }
+
+    .contact-item {
+        display:flex; align-items:flex-start; gap:16px;
+        padding:20px; background:var(--bg);
+        border:1px solid var(--border); border-radius:var(--radius);
+        transition:var(--transition);
+    }
+    .contact-item:hover { border-color:var(--primary-mid); box-shadow:var(--shadow-sm); }
+    .contact-item-icon {
+        flex-shrink:0; width:44px; height:44px;
+        background:var(--primary-light); border-radius:10px;
+        display:flex; align-items:center; justify-content:center;
+    }
+    .contact-item-icon svg { width:22px; height:22px; fill:var(--primary); }
+    .contact-item-label { font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.07em; color:var(--text-3); margin-bottom:4px; }
+    .contact-item-value { font-size:.95rem; font-weight:600; color:var(--text); }
+    .contact-item a { color:var(--text); transition:var(--transition); }
+    .contact-item a:hover { color:var(--primary); }
+    .contact-item-sub { font-size:.8rem; color:var(--text-3); margin-top:2px; }
+
+    .contact-cert {
+        display:flex; align-items:center; gap:12px;
+        padding:14px 18px; background:var(--primary-light);
+        border:1px solid var(--primary-mid); border-radius:var(--radius);
+    }
+    .contact-cert svg { width:24px; height:24px; fill:var(--primary); flex-shrink:0; }
+    .contact-cert p { font-size:.82rem; color:var(--primary-dark); font-weight:500; }
+
+    /* Form */
+    .contact-form-wrap {
+        background:var(--bg); border:1px solid var(--border);
+        border-radius:var(--radius-xl); padding:36px;
+        box-shadow:var(--shadow-md);
+    }
+    .form-title { font-size:1.15rem; font-weight:700; color:var(--text); margin-bottom:4px; }
+    .form-subtitle { font-size:.85rem; color:var(--text-2); margin-bottom:24px; }
+
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .form-group { margin-bottom:16px; }
+
+    .form-label {
+        display:block; font-size:.8rem; font-weight:600;
+        color:var(--text-2); margin-bottom:6px;
+        text-transform:uppercase; letter-spacing:.05em;
+    }
+    .form-input, .form-textarea, .form-select {
+        width:100%; padding:12px 16px;
+        background:var(--bg-2); color:var(--text);
+        border:1.5px solid var(--border); border-radius:var(--radius);
+        font-family:inherit; font-size:.9rem;
+        transition:var(--transition);
+        outline:none;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+        border-color:var(--primary);
+        background:#fff;
+        box-shadow:0 0 0 3px rgba(29,78,216,.1);
+    }
+    .form-textarea { height:110px; resize:vertical; }
+
+    .form-note {
+        font-size:.78rem; color:var(--text-3);
+        margin-top:12px; line-height:1.6;
+    }
+    .form-note a { color:var(--primary); }
+    .form-note a:hover { text-decoration:underline; }
+
+    .form-success {
+        display:none; text-align:center;
+        padding:28px; background:#F0FDF4;
+        border:1px solid #86EFAC; border-radius:var(--radius);
+        margin-top:16px;
+    }
+    .form-success .success-icon { font-size:2.5rem; margin-bottom:10px; }
+    .form-success p { font-size:.95rem; color:#166534; font-weight:600; }
+    .form-success span { font-size:.85rem; color:#16A34A; }
+
+    /* ===================================
+       FOOTER
+    =================================== */
+    footer {
+        background:var(--text);
+        color:rgba(255,255,255,.7);
+        padding:60px 24px 0;
+    }
+    .footer-grid {
+        max-width:1200px; margin:0 auto;
+        display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr;
+        gap:48px; padding-bottom:48px;
+    }
+    .footer-logo { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+    .footer-logo-icon {
+        width:36px; height:36px; background:var(--primary);
+        border-radius:8px; display:flex; align-items:center; justify-content:center;
+    }
+    .footer-logo-icon svg { width:20px; height:20px; fill:white; }
+    .footer-logo-text { font-size:1.05rem; font-weight:800; color:#fff; }
+    .footer-desc { font-size:.85rem; line-height:1.7; max-width:260px; }
+    .footer-social { display:flex; gap:10px; margin-top:20px; }
+    .social-btn {
+        width:36px; height:36px; border-radius:8px;
+        background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.1);
+        display:flex; align-items:center; justify-content:center;
+        transition:var(--transition);
+    }
+    .social-btn:hover { background:var(--primary); border-color:var(--primary); }
+    .social-btn svg { width:16px; height:16px; fill:rgba(255,255,255,.7); }
+
+    .footer-col h4 {
+        font-size:.75rem; font-weight:700;
+        text-transform:uppercase; letter-spacing:.1em;
+        color:rgba(255,255,255,.4); margin-bottom:16px;
+    }
+    .footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .footer-links a {
+        font-size:.875rem; color:rgba(255,255,255,.6);
+        transition:var(--transition);
+    }
+    .footer-links a:hover { color:#fff; padding-left:4px; }
+
+    .footer-bottom {
+        max-width:1200px; margin:0 auto;
+        padding:20px 0;
+        border-top:1px solid rgba(255,255,255,.08);
+        display:flex; justify-content:space-between; align-items:center;
+        flex-wrap:wrap; gap:12px;
+        font-size:.8rem;
+    }
+    .footer-legal { display:flex; gap:16px; }
+    .footer-legal a { color:rgba(255,255,255,.4); transition:var(--transition); }
+    .footer-legal a:hover { color:rgba(255,255,255,.8); }
+
+    /* ===================================
+       FAB – FLOATING PHONE BUTTON
+    =================================== */
+    .phone-fab {
+        position:fixed; bottom:30px; right:30px;
+        width:60px; height:60px;
+        background:var(--primary); border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        z-index:800; cursor:pointer;
+        text-decoration:none;
+        box-shadow:0 4px 20px rgba(29,78,216,.45);
+        transition:transform .3s ease, box-shadow .3s ease;
+        animation:fabPulse 2s infinite, fabWiggle 4s ease-in-out infinite;
+    }
+    .phone-fab:hover {
+        transform:scale(1.15);
+        box-shadow:0 6px 35px rgba(29,78,216,.6);
+        animation:none;
+    }
+    .phone-fab svg { width:26px; height:26px; fill:white; }
+    .phone-fab::before {
+        content:''; position:absolute;
+        width:100%; height:100%; border-radius:50%;
+        background:var(--primary); z-index:-1;
+        animation:fabRing 2s infinite;
+    }
+    .phone-fab::after {
+        content:'Zadzwoń!'; position:absolute;
+        right:75px;
+        background:var(--text); color:white;
+        padding:8px 14px; border-radius:8px;
+        font-size:.85rem; font-weight:600;
+        white-space:nowrap; opacity:0;
+        transform:translateX(10px);
+        transition:opacity .3s, transform .3s;
+        pointer-events:none;
+        border:1px solid rgba(255,255,255,.1);
+    }
+    .phone-fab:hover::after { opacity:1; transform:translateX(0); }
+
+    @keyframes fabPulse {
+        0%,100% { box-shadow:0 4px 20px rgba(29,78,216,.45); }
+        50%      { box-shadow:0 4px 40px rgba(29,78,216,.7), 0 0 60px rgba(29,78,216,.2); }
+    }
+    @keyframes fabRing {
+        0%   { transform:scale(1); opacity:.6; }
+        100% { transform:scale(1.8); opacity:0; }
+    }
+    @keyframes fabWiggle {
+        0%,85%,100% { transform:rotate(0); }
+        88% { transform:rotate(-12deg); }
+        90% { transform:rotate(12deg); }
+        92% { transform:rotate(-8deg); }
+        94% { transform:rotate(8deg); }
+        96% { transform:rotate(-4deg); }
+        98% { transform:rotate(0); }
+    }
+
+    /* Mobile sticky CTA */
+    .mobile-sticky-cta {
+        display:none; position:fixed;
+        bottom:0; left:0; right:0; z-index:700;
+        background:rgba(255,255,255,.97);
+        backdrop-filter:blur(12px);
+        border-top:1px solid var(--border);
+        padding:12px 20px;
+        gap:10px;
+        box-shadow:0 -4px 20px rgba(0,0,0,.08);
+    }
+    .mobile-sticky-cta .btn { flex:1; justify-content:center; padding:13px 16px; font-size:.875rem; }
+
+    /* ===================================
+       SOCIAL PROOF TOAST
+    =================================== */
+    .sp-toast {
+        position:fixed; bottom:30px; left:30px;
+        background:#fff; border:1px solid var(--border);
+        border-left:4px solid var(--primary);
+        border-radius:var(--radius);
+        padding:14px 18px;
+        display:flex; align-items:center; gap:12px;
+        z-index:850; max-width:320px;
+        box-shadow:var(--shadow-lg);
+        transform:translateX(-120%); opacity:0;
+        transition:transform .5s cubic-bezier(.165,.84,.44,1), opacity .5s ease;
+    }
+    .sp-toast.show { transform:translateX(0); opacity:1; }
+    .sp-toast-icon {
+        flex-shrink:0; width:38px; height:38px;
+        background:var(--primary-light);
+        border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        font-size:1rem;
+    }
+    .sp-toast-text { font-size:.82rem; font-weight:600; color:var(--text); line-height:1.4; }
+    .sp-toast-time { font-size:.75rem; color:var(--text-3); margin-top:2px; }
+    .sp-toast-close {
+        background:none; border:none; color:var(--text-3);
+        cursor:pointer; font-size:1.1rem; padding:4px;
+        line-height:1; margin-left:4px; transition:var(--transition);
+        flex-shrink:0;
+    }
+    .sp-toast-close:hover { color:var(--text); }
+
+    /* ===================================
+       SCROLL REVEAL
+    =================================== */
+    .reveal {
+        opacity:0; transform:translateY(28px);
+        transition:opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ===================================
+       RESPONSIVE
+    =================================== */
+    @media (max-width:1024px) {
+        :root { --section-pad:80px 24px; }
+        .hero-inner { grid-template-columns:1fr; }
+        .hero-card { display:none; }
+        .services-grid { grid-template-columns:repeat(2,1fr); }
+        .about-grid { grid-template-columns:1fr; gap:48px; }
+        .about-img-wrap { max-width:560px; }
+        .process-grid { grid-template-columns:repeat(2,1fr); }
+        .process-grid::before { display:none; }
+        .contact-grid { grid-template-columns:1fr; }
+        .footer-grid { grid-template-columns:1fr 1fr; gap:32px; }
+        .reviews-grid { grid-template-columns:repeat(2,1fr); }
+        .portfolio-grid { grid-template-columns:repeat(2,1fr); }
+    }
+
+    @media (max-width:768px) {
+        :root { --section-pad:60px 20px; }
+        .nav-links, .nav-cta .btn { display:none; }
+        .hamburger { display:flex; }
+        .services-grid, .reviews-grid { grid-template-columns:1fr; }
+        .portfolio-grid { grid-template-columns:1fr 1fr; }
+        .footer-grid { grid-template-columns:1fr; }
+        .form-row { grid-template-columns:1fr; }
+        .phone-fab { bottom:90px; right:20px; width:55px; height:55px; }
+        .sp-toast { left:10px; right:10px; bottom:90px; max-width:none; }
+        .mobile-sticky-cta { display:flex; }
+    }
+
+    @media (max-width:480px) {
+        .hero-stats { flex-direction:column; gap:12px; }
+        .portfolio-grid { grid-template-columns:1fr; }
+        .process-grid { grid-template-columns:1fr; }
+        .about-badge-wrap { bottom:-10px; right:10px; }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+        .phone-fab, .phone-fab::before { animation:none; }
+        .reveal { transition:none; opacity:1; transform:none; }
+    }
+    </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Przejdź do treści</a>
+
+<!-- ===== NAV ===== -->
+<nav id="nav" role="navigation" aria-label="Nawigacja główna">
+    <div class="nav-inner">
+        <a href="#hero" class="nav-logo" aria-label="[NAZWA FIRMY] – strona główna">
+            <div class="nav-logo-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M2 20h20v2H2v-2zm2-4h16l-1-8H5l-1 8zm6-8V4h4v4h-4zM7 4v8H5V4h2zm12 0v8h-2V4h2z"/></svg>
+            </div>
+            <span class="nav-logo-text">[NAZWA<span>FIRMY</span>]</span>
+        </a>
+
+        <ul class="nav-links" role="list">
+            <li><a href="#uslugi">Usługi</a></li>
+            <li><a href="#o-nas">O nas</a></li>
+            <li><a href="#realizacje">Realizacje</a></li>
+            <li><a href="#jak-dzialamy">Jak działamy</a></li>
+            <li><a href="#opinie">Opinie</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="tel:+48[TELEFON]" class="nav-phone" aria-label="Zadzwoń: [TELEFON]">[TELEFON]</a>
+            <a href="#kontakt" class="btn btn-primary">Bezpłatna wycena</a>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile menu -->
+<nav class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menu mobilne">
+    <a href="#uslugi">Usługi</a>
+    <a href="#o-nas">O nas</a>
+    <a href="#realizacje">Realizacje</a>
+    <a href="#jak-dzialamy">Jak działamy</a>
+    <a href="#opinie">Opinie</a>
+    <a href="#faq">FAQ</a>
+    <a href="#kontakt">Kontakt</a>
+    <div class="mobile-cta">
+        <a href="tel:+48[TELEFON]" class="btn btn-outline">📞 Zadzwoń: [TELEFON]</a>
+        <a href="#kontakt" class="btn btn-primary">Bezpłatna wycena</a>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero" aria-label="Sekcja główna" role="banner">
+    <div class="hero-bg" role="img" aria-label="Budowa domu – zdjęcie tła" loading="eager"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="hero-inner" id="main">
+        <div class="hero-content">
+            <div class="hero-badge">Realizujemy zlecenia w [REGION]</div>
+            <h1 class="hero-title">
+                Dom pod klucz –<br>
+                <em>od fundamentów</em><br>
+                po ostatni detal.
+            </h1>
+            <p class="hero-desc">Budujemy i remontujemy kompleksowo. Jeden wykonawca, jeden punkt kontaktu, zero stresu koordynacyjnego. Sprawdź, dlaczego zaufało nam [X]+ klientów.</p>
+
+            <div class="hero-btns">
+                <a href="#kontakt" class="btn btn-accent">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                    Bezpłatna wycena
+                </a>
+                <a href="tel:+48[TELEFON]" class="btn btn-outline" style="border-color:rgba(255,255,255,.35); color:#fff; background:rgba(255,255,255,.08);">
+                    <svg viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    [TELEFON]
+                </a>
+            </div>
+            <span class="btn-micro" style="color:rgba(255,255,255,.45);">* Bezpłatna wycena · Odpowiadamy w ciągu 24h roboczych</span>
+
+            <div class="hero-stats" role="list" aria-label="Statystyki firmy">
+                <div class="stat" role="listitem">
+                    <div class="stat-num">[X]+</div>
+                    <div class="stat-label">Zrealizowanych obiektów</div>
+                </div>
+                <div class="stat" role="listitem">
+                    <div class="stat-num">[X] lat</div>
+                    <div class="stat-label">Doświadczenia w branży</div>
+                </div>
+                <div class="stat" role="listitem">
+                    <div class="stat-num">24 mies.</div>
+                    <div class="stat-label">Gwarancja na prace</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right card (desktop only) -->
+        <div class="hero-card" aria-hidden="true">
+            <div class="hero-card-title">Co możemy dla Ciebie zrobić?</div>
+            <div class="hero-card-items">
+                <div class="hero-card-item">
+                    <div class="hci-icon">🏗️</div>
+                    <div class="hci-text">
+                        <div class="hci-title">Budowa domu pod klucz</div>
+                        <div class="hci-sub">Stan surowy → wykończenie → odbiór</div>
+                    </div>
+                </div>
+                <div class="hero-card-item">
+                    <div class="hci-icon">🔨</div>
+                    <div class="hci-text">
+                        <div class="hci-title">Remont generalny</div>
+                        <div class="hci-sub">Kompleksowa modernizacja wnętrz</div>
+                    </div>
+                </div>
+                <div class="hero-card-item">
+                    <div class="hci-icon">🏠</div>
+                    <div class="hci-text">
+                        <div class="hci-title">Elewacje i ocieplenia</div>
+                        <div class="hci-sub">Tynki, klinkier, styropian, wełna</div>
+                    </div>
+                </div>
+                <div class="hero-card-item">
+                    <div class="hci-icon">🪟</div>
+                    <div class="hci-text">
+                        <div class="hci-title">Wykończenia wnętrz</div>
+                        <div class="hci-sub">Płytki, gładzie, malowanie, podłogi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-card-footer">
+                <p>Bezpłatna wycena w 24h</p>
+                <a href="#kontakt" class="btn btn-primary btn-sm" style="padding:10px 20px; font-size:.85rem; display:inline-flex; align-items:center; gap:6px; border-radius:50px;">
+                    Wyślij zapytanie →
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TRUST BAR ===== -->
+<div class="trust-bar" role="region" aria-label="Certyfikaty i gwarancje">
+    <div class="trust-inner">
+        <div class="trust-item">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Ubezpieczenie OC
+        </div>
+        <div class="trust-item">
+            <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            24 miesiące gwarancji
+        </div>
+        <div class="trust-item">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            [X]+ zadowolonych klientów
+        </div>
+        <div class="trust-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Najwyższa jakość wykonania
+        </div>
+    </div>
+</div>
+
+<!-- ===== USŁUGI ===== -->
+<section id="uslugi" aria-labelledby="uslugi-title" style="padding:var(--section-pad);">
+    <div class="container">
+        <div class="section-head center reveal">
+            <div class="section-label">Zakres usług</div>
+            <h2 class="section-title" id="uslugi-title">Kompleksowe usługi<br><em>budowlane i remontowe</em></h2>
+            <p class="section-subtitle">Oferujemy pełen zakres prac – od projektu i fundamentów, po wykończenia i odbiór. Jeden wykonawca dla całego procesu.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon">🏗️</div>
+                <h3 class="service-title">Budowa domów pod klucz</h3>
+                <p class="service-desc">Kompleksowa budowa domów jednorodzinnych – od wytyczenia, przez stan surowy, instalacje, aż po pełne wykończenie i odbiór.</p>
+                <span class="service-result">Gotowy do zamieszkania dom</span>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">🔨</div>
+                <h3 class="service-title">Remonty generalne</h3>
+                <p class="service-desc">Kompleksowe remonty mieszkań, domów i obiektów komercyjnych. Wyburzamy, murujemy, tynkujemy, wykańczamy – bez angażowania wielu wykonawców.</p>
+                <span class="service-result">Odświeżona nieruchomość w terminie</span>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">🏠</div>
+                <h3 class="service-title">Elewacje i ocieplenia</h3>
+                <p class="service-desc">System ETICS (styropian/wełna), tynki silikonowe, klinkier, deski elewacyjne. Termomodernizacja z dofinansowaniem Czyste Powietrze.</p>
+                <span class="service-result">Niższe rachunki za ogrzewanie</span>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">🪟</div>
+                <h3 class="service-title">Wykończenia wnętrz</h3>
+                <p class="service-desc">Glazura i terakota, gładzie, malowanie, podłogi, sufity podwieszane, zabudowy GK. Wykończenie zgodne z projektem lub wedle Twoich wskazań.</p>
+                <span class="service-result">Wnętrze gotowe pod meble</span>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">⚡</div>
+                <h3 class="service-title">Prace specjalistyczne</h3>
+                <p class="service-desc">Instalacje elektryczne, hydrauliczne i CO, wylewki, stropy, schody betonowe i kamienne. Współpraca z certyfikowanymi podwykonawcami.</p>
+                <span class="service-result">Jeden koordynator całości</span>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">📐</div>
+                <h3 class="service-title">Doradztwo i projekt</h3>
+                <p class="service-desc">Bezpłatna wizja lokalna i wstępna wycena. Pomoc w wyborze materiałów, harmonogram prac, nadzór kierownika budowy (na życzenie).</p>
+                <span class="service-result">Pełna kontrola nad budżetem</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== O NAS ===== -->
+<section id="o-nas" aria-labelledby="onas-title" style="padding:var(--section-pad); background:var(--bg-2);">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-img-wrap reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=900&q=80"
+                    alt="Brygadzista na budowie – [NAZWA FIRMY]"
+                    class="about-img"
+                    width="900" height="500"
+                    loading="lazy" decoding="async"
+                >
+                <div class="about-badge-wrap" aria-label="[X] lat doświadczenia">
+                    <div class="about-badge-num">[X]+</div>
+                    <div class="about-badge-label">lat w branży</div>
+                </div>
+                <div class="about-exp-tag" aria-label="[X]+ zakończonych projektów">
+                    <span class="icon">🏆</span>
+                    <div>
+                        <div class="text-big">[X]+</div>
+                        <div class="text-small">projektów ukończonych</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-content reveal">
+                <div class="section-label">Kim jesteśmy</div>
+                <h2 class="section-title" id="onas-title">Rzetelność i<br><em>precyzja wykonania</em><br>– to nasza marka</h2>
+                <p class="section-subtitle">Jesteśmy firmą budowlaną działającą w [REGION] od [ROK]. Specjalizujemy się w realizacjach kompleksowych – przejmujemy odpowiedzialność za cały projekt, tak żebyś Ty nie musiał niczego koordynować.</p>
+
+                <ul class="about-checklist" aria-label="Nasze wyróżniki">
+                    <li>Jeden kierownik projektu odpowiedzialny za całość budowy lub remontu</li>
+                    <li>Własne ekipy + sprawdzeni podwykonawcy – nie szukamy ich ad hoc</li>
+                    <li>Transparentna wycena z podziałem na materiały i robociznę</li>
+                    <li>Rozliczenie etapowe – płacisz za zrobione, nie z góry</li>
+                    <li>Aktywne ubezpieczenie OC działalności budowlanej</li>
+                    <li>Raportowanie postępu – zdjęcia z placu budowy na bieżąco</li>
+                </ul>
+
+                <div class="guarantee-strip" role="note" aria-label="Gwarancja 24 miesiące">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <div>
+                        <div class="g-title">Gwarancja 24 miesiące na wszystkie prace</div>
+                        <div class="g-sub">Ubezpieczenie OC · Umowa pisemna · Rozliczenie etapowe</div>
+                    </div>
+                </div>
+
+                <div style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;">
+                    <a href="#kontakt" class="btn btn-primary">Zapytaj o wycenę</a>
+                    <a href="#realizacje" class="btn btn-outline">Zobacz realizacje</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== REALIZACJE ===== -->
+<section id="realizacje" aria-labelledby="realizacje-title" style="padding:var(--section-pad);">
+    <div class="container">
+        <div class="section-head center reveal">
+            <div class="section-label">Portfolio</div>
+            <h2 class="section-title" id="realizacje-title">Nasze <em>realizacje</em></h2>
+            <p class="section-subtitle">Pracujemy dla klientów indywidualnych i firm. Każdy projekt to oddzielna historia – i każdy kończymy na czas.</p>
+        </div>
+
+        <div class="portfolio-filters" role="group" aria-label="Filtruj realizacje">
+            <button class="filter-btn active" data-filter="all" onclick="filterPortfolio('all', this)">Wszystkie</button>
+            <button class="filter-btn" data-filter="budowa" onclick="filterPortfolio('budowa', this)">Budowa domów</button>
+            <button class="filter-btn" data-filter="remont" onclick="filterPortfolio('remont', this)">Remonty</button>
+            <button class="filter-btn" data-filter="elewacja" onclick="filterPortfolio('elewacja', this)">Elewacje</button>
+        </div>
+
+        <div class="portfolio-grid">
+            <div class="portfolio-item reveal" data-cat="budowa">
+                <span class="portfolio-tag">Budowa</span>
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=75" alt="Budowa domu jednorodzinnego" width="700" height="525" loading="lazy" decoding="async">
+                <div class="portfolio-overlay">
+                    <h4>Dom jednorodzinny – [MIASTO]</h4>
+                    <span>Stan surowy → pod klucz · [ROK]</span>
+                </div>
+            </div>
+            <div class="portfolio-item reveal" data-cat="remont">
+                <span class="portfolio-tag">Remont</span>
+                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=700&q=75" alt="Remont generalny kuchni" width="700" height="525" loading="lazy" decoding="async">
+                <div class="portfolio-overlay">
+                    <h4>Remont generalny – [MIASTO]</h4>
+                    <span>80m² mieszkanie · [ROK]</span>
+                </div>
+            </div>
+            <div class="portfolio-item reveal" data-cat="elewacja">
+                <span class="portfolio-tag">Elewacja</span>
+                <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=700&q=75" alt="Ocieplenie i elewacja budynku" width="700" height="525" loading="lazy" decoding="async">
+                <div class="portfolio-overlay">
+                    <h4>Elewacja + ocieplenie – [MIASTO]</h4>
+                    <span>System ETICS · Tynk silikonowy · [ROK]</span>
+                </div>
+            </div>
+            <div class="portfolio-item reveal" data-cat="budowa">
+                <span class="portfolio-tag">Budowa</span>
+                <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=700&q=75" alt="Nowy dom w budowie" width="700" height="525" loading="lazy" decoding="async">
+                <div class="portfolio-overlay">
+                    <h4>Dom parterowy – [MIASTO]</h4>
+                    <span>150m² · Realizacja 14 miesięcy · [ROK]</span>
+                </div>
+            </div>
+            <div class="portfolio-item reveal" data-cat="remont">
+                <span class="portfolio-tag">Remont</span>
+                <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=700&q=75" alt="Remont łazienki" width="700" height="525" loading="lazy" decoding="async">
+                <div class="portfolio-overlay">
+                    <h4>Łazienka premium – [MIASTO]</h4>
+                    <span>Wykończenie z materiałów klienta · [ROK]</span>
+                </div>
+            </div>
+            <div class="portfolio-item reveal" data-cat="elewacja">
+                <span class="portfolio-tag">Elewacja</span>
+                <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=700&q=75" alt="Nowoczesna elewacja domu" width="700" height="525" loading="lazy" decoding="async">
+                <div class="portfolio-overlay">
+                    <h4>Modernizacja elewacji – [MIASTO]</h4>
+                    <span>Dom z lat 90. · Kompleksowa termomodernizacja</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROCES ===== -->
+<section id="jak-dzialamy" aria-labelledby="proces-title" style="padding:var(--section-pad); background:var(--bg-2);">
+    <div class="container">
+        <div class="section-head center reveal">
+            <div class="section-label">Jak działamy</div>
+            <h2 class="section-title" id="proces-title">Prosty proces –<br><em>od wyceny do odbioru</em></h2>
+            <p class="section-subtitle">Cztery przejrzyste etapy. Żadnych niespodzianek w trakcie, żadnych ukrytych kosztów po zakończeniu.</p>
+        </div>
+
+        <div class="process-grid">
+            <div class="process-step reveal">
+                <div class="step-num" aria-hidden="true">1</div>
+                <h3 class="step-title">Bezpłatna wizja</h3>
+                <p class="step-desc">Przyjeżdżamy, oceniamy zakres prac, zadajemy właściwe pytania. Zero zobowiązań z Twojej strony.</p>
+                <span class="step-time">~48h od kontaktu</span>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-num" aria-hidden="true">2</div>
+                <h3 class="step-title">Wycena i umowa</h3>
+                <p class="step-desc">Szczegółowa wycena z podziałem na etapy, harmonogram, warunki płatności. Podpisujemy umowę pisemną.</p>
+                <span class="step-time">~3–5 dni roboczych</span>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-num" aria-hidden="true">3</div>
+                <h3 class="step-title">Realizacja prac</h3>
+                <p class="step-desc">Pracujemy według ustalonego harmonogramu. Regularnie raportujesz postęp – jesteś na bieżąco bez konieczności nadzoru.</p>
+                <span class="step-time">Wg harmonogramu</span>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-num" aria-hidden="true">4</div>
+                <h3 class="step-title">Odbiór i gwarancja</h3>
+                <p class="step-desc">Wspólny odbiór z protokołem. Wystawiamy fakturę i dokument gwarancyjny. Jesteśmy dostępni przez cały okres gwarancji.</p>
+                <span class="step-time">24 mies. gwarancji</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== OPINIE ===== -->
+<section id="opinie" aria-labelledby="opinie-title" style="padding:var(--section-pad);">
+    <div class="container">
+        <div class="section-head center reveal">
+            <div class="section-label">Opinie klientów</div>
+            <h2 class="section-title" id="opinie-title">Co mówią o nas<br><em>klienci?</em></h2>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card reveal">
+                <div class="review-stars" aria-label="Ocena 5 gwiazdek">★★★★★</div>
+                <p class="review-text">Budowali nam dom przez 13 miesięcy. Nie musiałem nic koordynować – jeden telefon rozwiązywał wszystko. Termin dotrzymany, jakość powyżej oczekiwań. Szczerze polecam.</p>
+                <div class="review-author">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=88&h=88&q=75" alt="Marcin K." class="review-avatar" width="44" height="44" loading="lazy" decoding="async">
+                    <div>
+                        <div class="review-name">Marcin K.</div>
+                        <div class="review-meta">[MIASTO] · Budowa domu · [ROK]</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-stars" aria-label="Ocena 5 gwiazdek">★★★★★</div>
+                <p class="review-text">Remont generalny 90m² w 8 tygodni. Wycena trafna, żadnych niespodzianek w rachunku końcowym. Ekipa solidna i porządna – po sobie posprzątali lepiej niż przed remontem!</p>
+                <div class="review-author">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=88&h=88&q=75" alt="Joanna W." class="review-avatar" width="44" height="44" loading="lazy" decoding="async">
+                    <div>
+                        <div class="review-name">Joanna W.</div>
+                        <div class="review-meta">[MIASTO] · Remont mieszkania · [ROK]</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-stars" aria-label="Ocena 5 gwiazdek">★★★★★</div>
+                <p class="review-text">Elewacja i ocieplenie starego domu – zmiana nie do poznania. Firma pomogła z wnioskiem Czyste Powietrze, dofinansowanie pokryło sporą część kosztów. Profesjonalne podejście od początku do końca.</p>
+                <div class="review-author">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=88&h=88&q=75" alt="Tomasz B." class="review-avatar" width="44" height="44" loading="lazy" decoding="async">
+                    <div>
+                        <div class="review-name">Tomasz B.</div>
+                        <div class="review-meta">[MIASTO] · Elewacja · [ROK]</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reviews-summary reveal" role="region" aria-label="Podsumowanie ocen">
+            <span class="summary-num">5.0</span>
+            <span class="summary-stars" aria-hidden="true">★★★★★</span>
+            <span class="summary-text">Średnia ocena · [X]+ opinii od klientów</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" aria-labelledby="faq-title" style="padding:var(--section-pad); background:var(--bg-2);">
+    <div class="container">
+        <div class="section-head center reveal">
+            <div class="section-label">FAQ</div>
+            <h2 class="section-title" id="faq-title">Najczęstsze <em>pytania</em></h2>
+        </div>
+
+        <div class="faq-wrap">
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Ile kosztuje budowa domu pod klucz?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <p>Ceny zależą od standardu wykończenia, technologii i indywidualnego projektu. Orientacyjnie: stan deweloperski od ok. [X] zł/m², pod klucz od [X] zł/m². Każda wycena jest bezpłatna i przygotowywana po wizji lokalnej – nie podajemy cen „z sufitu" bez znajomości projektu.</p>
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Jak długo trwa budowa domu?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <p>Typowa budowa domu 120–180m² trwa 10–18 miesięcy od wbicia łopaty do odbioru. Na czas realizacji wpływają: sezon budowlany, dostępność materiałów i zakres wykończenia. Przy podpisaniu umowy ustalamy szczegółowy harmonogram z kamieniami milowymi.</p>
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Czy mogę mieszkać w domu podczas remontu?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <p>To zależy od zakresu prac. Przy drobnych remontach – tak, bez problemu. Przy remoncie generalnym (wyburzenia, instalacje, wylewki) radzimy tymczasowe zakwaterowanie, bo hałas, kurz i brak dostępu do kuchni/łazienki znacznie obniżają komfort. Omówimy to na etapie planowania.</p>
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Czy materiały są po Waszej, czy po mojej stronie?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <p>Możliwe są oba modele. Najczęściej dostarczamy materiały sami – mamy sprawdzonych dostawców i korzystne ceny hurtowe. Możesz też dostarczyć własne materiały; w wycenie rozdzielamy wtedy koszt robocizny od materiałów. Ważne: za jakość materiałów przez Ciebie dostarczonych nie odpowiadamy.</p>
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Na jakim obszarze działacie?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <p>Obsługujemy [REGION] i okolice w promieniu ok. [X] km. Dla większych projektów rozważamy dojazd dalej – napisz lub zadzwoń, omówimy szczegóły.</p>
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Jak wygląda gwarancja na wykonane prace?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <p>Udzielamy 24 miesięcy gwarancji na wszystkie prace wykonawcze od daty protokołu odbioru. Gwarancja obejmuje wady wykonawcze i materiałowe (gdy materiał dostarczyliśmy my). Informacje zawarte są w pisemnej umowie i dokumencie gwarancyjnym wręczanym przy odbiorze.</p>
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Czy wystawiacie faktury VAT?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <p>Tak, wystawiamy faktury VAT na każde życzenie. Dla usług budowlanych i remontowych w budynkach mieszkalnych obowiązuje obniżona stawka VAT 8% (przy spełnieniu warunków z ustawy o VAT). Szczegóły omówimy na etapie podpisywania umowy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== KONTAKT ===== -->
+<section id="kontakt" aria-labelledby="kontakt-title" style="padding:var(--section-pad);">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="section-label">Kontakt</div>
+            <h2 class="section-title" id="kontakt-title">Zapytaj o<br><em>bezpłatną wycenę</em></h2>
+            <p class="section-subtitle">Odpowiadamy w ciągu 24 godzin roboczych. Wizja lokalna i wycena są całkowicie bezpłatne.</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item reveal">
+                    <div class="contact-item-icon">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    </div>
+                    <div>
+                        <div class="contact-item-label">Telefon</div>
+                        <div class="contact-item-value"><a href="tel:+48[TELEFON]">[TELEFON]</a></div>
+                        <div class="contact-item-sub">Pon.–Pt. 7:00–17:00</div>
+                    </div>
+                </div>
+                <div class="contact-item reveal">
+                    <div class="contact-item-icon">
+                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <div>
+                        <div class="contact-item-label">E-mail</div>
+                        <div class="contact-item-value"><a href="mailto:[EMAIL]">[EMAIL]</a></div>
+                        <div class="contact-item-sub">Odpowiadamy w ciągu 24h</div>
+                    </div>
+                </div>
+                <div class="contact-item reveal">
+                    <div class="contact-item-icon">
+                        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div>
+                        <div class="contact-item-label">Siedziba</div>
+                        <div class="contact-item-value">[ADRES]</div>
+                        <div class="contact-item-sub">NIP: [NIP]</div>
+                    </div>
+                </div>
+                <div class="contact-cert reveal" role="note">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <p><strong>Gwarancja 24 miesiące</strong> na wszystkie prace · Umowa pisemna · Ubezpieczenie OC</p>
+                </div>
+            </div>
+
+            <div class="contact-form-wrap reveal">
+                <div class="form-title">Wyślij zapytanie</div>
+                <div class="form-subtitle">Opisz projekt, oddzwonimy lub wyślemy wycenę</div>
+
+                <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate aria-label="Formularz kontaktowy">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Imię i nazwisko *</label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Jan Kowalski" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Telefon *</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" placeholder="500 000 000" required autocomplete="tel">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email" class="form-label">E-mail</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="jan@przykład.pl" autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="city" class="form-label">Miejscowość *</label>
+                            <input type="text" id="city" name="city" class="form-input" placeholder="np. [MIASTO]" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="service" class="form-label">Rodzaj zlecenia</label>
+                        <select id="service" name="service" class="form-select">
+                            <option value="">– Wybierz –</option>
+                            <option>Budowa domu pod klucz</option>
+                            <option>Remont generalny</option>
+                            <option>Elewacja / ocieplenie</option>
+                            <option>Wykończenie wnętrz</option>
+                            <option>Prace specjalistyczne</option>
+                            <option>Inne / pytanie</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">Opis projektu</label>
+                        <textarea id="message" name="message" class="form-textarea" placeholder="Opisz zakres prac, powierzchnię, preferowany termin..." aria-describedby="form-note"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:15px;" id="submitBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        Wyślij zapytanie
+                    </button>
+
+                    <p class="form-note" id="form-note">
+                        * Pola obowiązkowe. Wysyłając formularz akceptujesz
+                        <a href="regulamin.html">Regulamin</a> i
+                        <a href="regulamin.html#polityka">Politykę Prywatności</a>.
+                        Nie wysyłamy spamu.
+                    </p>
+
+                    <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
+                        <div class="success-icon">✅</div>
+                        <p>Wiadomość wysłana!</p>
+                        <span>Oddzwonimy lub wyślemy wycenę w ciągu 24h roboczych.</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer role="contentinfo">
+    <div class="footer-grid">
+        <div>
+            <div class="footer-logo">
+                <div class="footer-logo-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="white"><path d="M2 20h20v2H2v-2zm2-4h16l-1-8H5l-1 8zm6-8V4h4v4h-4zM7 4v8H5V4h2zm12 0v8h-2V4h2z"/></svg>
+                </div>
+                <span class="footer-logo-text">[NAZWA FIRMY]</span>
+            </div>
+            <p class="footer-desc">Profesjonalne usługi budowlane i remontowe w [REGION]. Budujemy z pasją i odpowiedzialnością.</p>
+            <div class="footer-social" aria-label="Media społecznościowe">
+                <a href="#" class="social-btn" aria-label="Facebook" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                </a>
+                <a href="#" class="social-btn" aria-label="Instagram" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Usługi</h4>
+            <ul class="footer-links">
+                <li><a href="#uslugi">Budowa domów</a></li>
+                <li><a href="#uslugi">Remonty generalne</a></li>
+                <li><a href="#uslugi">Elewacje i ocieplenia</a></li>
+                <li><a href="#uslugi">Wykończenia wnętrz</a></li>
+                <li><a href="#uslugi">Prace specjalistyczne</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Firma</h4>
+            <ul class="footer-links">
+                <li><a href="#o-nas">O nas</a></li>
+                <li><a href="#realizacje">Realizacje</a></li>
+                <li><a href="#opinie">Opinie klientów</a></li>
+                <li><a href="#jak-dzialamy">Jak działamy</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Kontakt</h4>
+            <ul class="footer-links">
+                <li><a href="tel:+48[TELEFON]">[TELEFON]</a></li>
+                <li><a href="mailto:[EMAIL]">[EMAIL]</a></li>
+                <li><a href="#kontakt">Formularz wyceny</a></li>
+                <li><a href="regulamin.html">Regulamin</a></li>
+                <li><a href="regulamin.html#polityka">Polityka prywatności</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 [NAZWA FIRMY] · NIP: [NIP] · Wszystkie prawa zastrzeżone</p>
+        <div class="footer-legal">
+            <a href="regulamin.html">Regulamin</a>
+            <a href="regulamin.html#polityka">Prywatność</a>
+            <a href="regulamin.html#rodo">RODO</a>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== FAB ===== -->
+<a href="tel:+48[TELEFON]" class="phone-fab" aria-label="Zadzwoń do nas" role="button">
+    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+</a>
+
+<!-- Mobile sticky CTA -->
+<div class="mobile-sticky-cta" role="complementary" aria-label="Szybki kontakt">
+    <a href="tel:+48[TELEFON]" class="btn btn-outline" aria-label="Zadzwoń">📞 Zadzwoń</a>
+    <a href="#kontakt" class="btn btn-primary">Bezpłatna wycena</a>
+</div>
+
+<!-- Social Proof Toast -->
+<div class="sp-toast" id="spToast" role="status" aria-live="polite">
+    <div class="sp-toast-icon" id="spIcon" aria-hidden="true">🏗️</div>
+    <div>
+        <div class="sp-toast-text" id="spText"></div>
+        <div class="sp-toast-time" id="spTime"></div>
+    </div>
+    <button class="sp-toast-close" onclick="closeSP()" aria-label="Zamknij powiadomienie">✕</button>
+</div>
+
+<script>
+// ===== NAV SCROLL =====
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ===== HAMBURGER =====
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+
+hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.contains('open');
+    mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', !isOpen);
+    document.body.style.overflow = isOpen ? '' : 'hidden';
+});
+
+mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    });
+});
+
+// ===== SCROLL REVEAL =====
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// ===== PORTFOLIO FILTER =====
+function filterPortfolio(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+        const match = cat === 'all' || item.dataset.cat === cat;
+        item.style.display = match ? 'block' : 'none';
+    });
+}
+
+// ===== FAQ ACCORDION =====
+document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const item  = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+        }
+    });
+});
+
+// ===== FORM SUBMIT =====
+const form = document.getElementById('contactForm');
+const submitBtn = document.getElementById('submitBtn');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.classList.add('loading');
+    submitBtn.textContent = 'Wysyłanie...';
+    submitBtn.disabled = true;
+
+    try {
+        const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+        });
+        if (res.ok) {
+            form.reset();
+            document.getElementById('formSuccess').style.display = 'block';
+            submitBtn.style.display = 'none';
+        } else {
+            throw new Error();
+        }
+    } catch {
+        submitBtn.textContent = 'Błąd wysyłania – spróbuj ponownie';
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading');
+    }
+});
+
+// ===== SOCIAL PROOF TOASTS =====
+const spMessages = [
+    { text: 'Klient z [MIASTO] zapytał o budowę domu',  icon: '🏗️' },
+    { text: 'Nowa realizacja w [MIASTO] zakończona',     icon: '🏠' },
+    { text: 'Ktoś właśnie poprosił o wycenę remontu',   icon: '🔨' },
+    { text: 'Klient z [MIASTO] zamówił elewację',       icon: '📋' },
+    { text: 'Nowa wycena wysłana do klienta',            icon: '📧' },
+    { text: 'Klient umówił się na wizję lokalną',        icon: '✅' },
+];
+const spTimes = ['przed chwilą','2 min temu','5 min temu','9 min temu','14 min temu','22 min temu'];
+const spCities = ['[MIASTO]','[MIASTO2]','[MIASTO3]','[MIASTO4]'];
+
+let spCount = 0; const MAX_SP = 4;
+let spTimer;
+
+function showSP() {
+    if (spCount >= MAX_SP) return;
+    const msg  = spMessages[Math.floor(Math.random() * spMessages.length)];
+    const time = spTimes[Math.floor(Math.random() * spTimes.length)];
+    const city = spCities[Math.floor(Math.random() * spCities.length)];
+
+    document.getElementById('spText').textContent = msg.text.replace('[MIASTO]', city);
+    document.getElementById('spTime').textContent = time;
+    document.getElementById('spIcon').textContent = msg.icon;
+
+    document.getElementById('spToast').classList.add('show');
+    spCount++;
+
+    setTimeout(() => {
+        document.getElementById('spToast').classList.remove('show');
+        if (spCount < MAX_SP) {
+            spTimer = setTimeout(showSP, 30000 + Math.random() * 30000);
+        }
+    }, 6000);
+}
+
+function closeSP() { document.getElementById('spToast').classList.remove('show'); }
+
+spTimer = setTimeout(showSP, 15000);
+
+document.querySelectorAll('input,textarea,select').forEach(f => {
+    f.addEventListener('focus', () => clearTimeout(spTimer));
+    f.addEventListener('blur',  () => {
+        if (spCount < MAX_SP) spTimer = setTimeout(showSP, 30000);
+    });
+});
+</script>
+
+</body>
+</html>
